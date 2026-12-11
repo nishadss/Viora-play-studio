@@ -276,7 +276,12 @@
       white-space: nowrap;
     }
 
-    .btn-primary:active {
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary:active:not(:disabled) {
       transform: scale(0.98);
     }
 
@@ -320,7 +325,6 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
-    /* Complete Fullscreen Mode (Works seamlessly on iPhone, Android, and Desktop) */
     .stage-card.is-fullscreen {
       position: fixed !important;
       inset: 0 !important;
@@ -353,7 +357,6 @@
       transition: filter 0.18s ease;
     }
 
-    /* Aspect Ratio Modes inside Player */
     .stage-card.ar-cover video#mainVideo { object-fit: cover; }
     .stage-card.ar-fill video#mainVideo { object-fit: fill; }
     .stage-card.ar-16-9 video#mainVideo { aspect-ratio: 16 / 9; object-fit: cover; }
@@ -392,7 +395,6 @@
       word-wrap: break-word;
     }
 
-    /* Gesture Touch Zone */
     #gestureZone {
       position: absolute;
       inset: 0;
@@ -485,7 +487,7 @@
       border: none;
     }
 
-    /* Top Overlay Bar inside Player (Title, Lock, More ⋮) */
+    /* Top Overlay Bar inside Player */
     .player-hud-top {
       position: absolute;
       top: 0;
@@ -544,7 +546,6 @@
       border-color: var(--violet-light);
     }
 
-    /* Gesture Feedback HUD */
     .gesture-hud {
       position: absolute;
       top: 48%;
@@ -568,7 +569,6 @@
       opacity: 1;
     }
 
-    /* Unlock Button */
     #unlockBtn {
       position: absolute;
       top: 14px;
@@ -709,7 +709,7 @@
       .vol-slider { display: none; }
     }
 
-    /* ==================== IN-PLAYER "MORE" SHEET (MX PLAYER STYLE) ==================== */
+    /* IN-PLAYER "MORE" SHEET */
     .more-sheet-backdrop {
       position: absolute;
       inset: 0;
@@ -810,7 +810,7 @@
       cursor: pointer;
     }
 
-    /* Collapsible Queue Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -950,7 +950,7 @@
       color: #fff;
     }
 
-    /* Downloader */
+    /* ==================== OFFLINE VIDEO & AUDIO DOWNLOADER ==================== */
     .dl-input-row {
       display: flex;
       flex-wrap: wrap;
@@ -967,11 +967,16 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 4px 6px 4px 12px;
-      gap: 8px;
+      gap: 7px;
+    }
+
+    .dl-input-wrap:focus-within {
+      border-color: var(--violet-light);
     }
 
     .dl-input-wrap input {
       flex: 1;
+      min-width: 0;
       background: transparent;
       border: none;
       color: #fff;
@@ -984,15 +989,85 @@
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
-      background: rgba(124, 58, 237, 0.2);
+      background: rgba(124, 58, 237, 0.22);
       color: var(--violet-light);
+      white-space: nowrap;
+    }
+
+    /* Detected Video Preview Card */
+    .media-preview-strip {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .media-preview-strip.show {
+      display: flex;
+    }
+
+    .media-preview-strip img {
+      width: 96px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #000;
+      flex-shrink: 0;
+    }
+
+    /* Video vs MP3/Audio Category Switcher */
+    .media-type-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #0c0c15;
+      padding: 5px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .type-tab {
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .type-tab.active {
+      background: var(--bg-elevated);
+      color: #fff;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .group-caption {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin: 6px 0 6px 0;
     }
 
     .quality-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 9px;
-      margin: 12px 0;
+      margin-bottom: 12px;
     }
 
     .q-card {
@@ -1001,17 +1076,40 @@
       border-radius: 11px;
       padding: 11px;
       cursor: pointer;
+      position: relative;
+      transition: all 0.16s ease;
+    }
+
+    .q-card:hover {
+      border-color: var(--border-strong);
     }
 
     .q-card.selected {
       border-color: var(--cyan);
-      background: rgba(6, 182, 212, 0.12);
+      background: rgba(6, 182, 212, 0.14);
+    }
+
+    .q-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: rgba(124, 58, 237, 0.28);
+      color: var(--violet-light);
+    }
+
+    .q-badge.uhd {
+      background: var(--hdr-grad);
+      color: #fff;
     }
 
     .q-title {
       font-weight: 700;
-      font-size: 0.86rem;
-      margin-bottom: 2px;
+      font-size: 0.88rem;
+      margin-bottom: 3px;
     }
 
     .q-meta {
@@ -1019,34 +1117,44 @@
       color: var(--text-secondary);
     }
 
-    .dl-result-box {
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+    /* Offline Download Status & Progress Box */
+    .dl-status-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
       border-radius: 12px;
       padding: 14px;
       margin-top: 12px;
       display: none;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .dl-result-box.show {
+    .dl-status-card.show {
       display: flex;
     }
 
-    details.adv-details {
+    .progress-bar-bg {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gradient);
+      transition: width 0.25s ease;
+    }
+
+    .server-connect-box {
       margin-top: 14px;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 11px;
+      padding: 12px;
       font-size: 0.8rem;
-    }
-
-    details.adv-details summary {
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--text-secondary);
     }
 
     #toast {
@@ -1125,7 +1233,6 @@
 
     <!-- ==================== TAB 1: CLEAN MX-STYLE VIDEO PLAYER ==================== -->
     <section id="playerTab" class="tab-panel active">
-      <!-- Single Clean Link Input Bar -->
       <div class="link-bar-row">
         <div class="url-bar">
           <input type="text" id="playerUrlInput" placeholder="Paste Video or YouTube URL..." />
@@ -1140,16 +1247,13 @@
         <input type="file" id="subInput" accept=".srt,.vtt" hidden />
       </div>
 
-      <!-- Big Clean Video Screen (NO cluttered text or buttons below it!) -->
+      <!-- Clean Video Stage -->
       <div class="stage-card" id="stageCard">
         <div class="video-transform-wrap" id="videoTransformWrap">
           <video id="mainVideo" playsinline webkit-playsinline preload="metadata"></video>
         </div>
 
-        <!-- Custom Malayalam & UTF-8 Subtitle Renderer -->
         <div id="subtitleOverlay"><span id="subtitleText"></span></div>
-
-        <!-- Touch & Gesture Surface -->
         <div id="gestureZone"></div>
         <div class="gesture-hud" id="gestureHud">100%</div>
 
@@ -1164,7 +1268,7 @@
           </div>
         </div>
 
-        <!-- Clean Welcome / Drop Video Screen -->
+        <!-- Welcome / Drop Video Screen -->
         <div class="empty-overlay" id="emptyOverlay">
           <div class="drop-ring" id="dropRingBtn">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
@@ -1222,7 +1326,7 @@
           </div>
         </div>
 
-        <!-- IN-PLAYER "MORE" SHEET (All Aspect Ratio, Brightness, HDR, Zoom, Malayalam Subtitles live INSIDE here!) -->
+        <!-- IN-PLAYER "MORE" SHEET -->
         <div class="more-sheet-backdrop" id="moreSheetBackdrop">
           <div class="more-sheet" id="moreSheet">
             <div class="sheet-header">
@@ -1230,7 +1334,6 @@
               <button class="icon-btn" id="closeMoreBtn">✕</button>
             </div>
 
-            <!-- 1. Aspect Ratio -->
             <div>
               <div class="sheet-section-label"><span>Aspect Ratio / Screen Fit</span><span id="arStatusLabel">Fit</span></div>
               <div class="chip-wrap" id="arChips">
@@ -1244,7 +1347,6 @@
               </div>
             </div>
 
-            <!-- 2. Brightness & HDR -->
             <div>
               <div class="sheet-section-label"><span>Brightness & HDR</span><span id="brightnessVal">100%</span></div>
               <div class="range-row">
@@ -1254,7 +1356,6 @@
               </div>
             </div>
 
-            <!-- 3. Zoom -->
             <div>
               <div class="sheet-section-label"><span>Screen Zoom (Pinch or Slide)</span><span id="zoomVal">1.0x</span></div>
               <div class="range-row">
@@ -1264,7 +1365,6 @@
               </div>
             </div>
 
-            <!-- 4. Subtitles (Malayalam & English .SRT/.VTT) -->
             <div>
               <div class="sheet-section-label"><span>Subtitles (മലയാളം / English .SRT/.VTT)</span><span id="subStatusLabel">Off</span></div>
               <div class="chip-wrap">
@@ -1276,7 +1376,6 @@
               </div>
             </div>
 
-            <!-- 5. Speed, Loop & Tools -->
             <div>
               <div class="sheet-section-label"><span>Playback Speed & Tools</span></div>
               <div class="chip-wrap" id="speedChips">
@@ -1369,57 +1468,71 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: DOWNLOADER ==================== -->
+    <!-- ==================== TAB 3: OFFLINE VIDEO & AUDIO DOWNLOADER ==================== -->
     <section id="downloaderTab" class="tab-panel">
       <div class="studio-card">
-        <h2 class="section-title">Video & Audio Downloader</h2>
-        <p class="section-sub">Paste any YouTube, Instagram, Facebook, X, or direct MP4/MP3 link to download.</p>
+        <h2 class="section-title">Offline Video & Audio Downloader</h2>
+        <p class="section-sub">Save YouTube, Instagram, or Direct links directly to your device as offline MP4 (up to 4K) or MP3 / M4A / WAV / FLAC files.</p>
 
+        <!-- Link Input Row -->
         <div class="dl-input-row">
           <div class="dl-input-wrap">
-            <input type="text" id="dlUrlInput" placeholder="Paste YouTube, Instagram or MP4 URL..." />
+            <input type="text" id="dlUrlInput" placeholder="Paste YouTube, Instagram or MP4/MP3 URL..." />
             <span class="platform-pill" id="detectedPlatform">Auto</span>
             <button class="pill-mini" id="dlPasteBtn">Paste</button>
           </div>
-          <button class="btn-primary" id="startDownloadBtn">Get Download</button>
+          <button class="btn-primary" id="getLinkResetBtn" style="padding:9px 14px;">Get Link</button>
         </div>
 
-        <div class="quality-grid" id="qualityGrid">
-          <div class="q-card selected" data-format="mp4-1080">
-            <div class="q-title">1080p Full HD</div>
-            <div class="q-meta">MP4 Video + Audio</div>
-          </div>
-          <div class="q-card" data-format="mp4-720">
-            <div class="q-title">720p HD</div>
-            <div class="q-meta">MP4 Standard</div>
-          </div>
-          <div class="q-card" data-format="mp4-480">
-            <div class="q-title">480p Fast</div>
-            <div class="q-meta">MP4 Data Saver</div>
-          </div>
-          <div class="q-card" data-format="mp3-320">
-            <div class="q-title">MP3 Audio</div>
-            <div class="q-meta">320kbps High Quality</div>
+        <!-- Detected Video Info Strip (Shows Title + Thumbnail without redirecting) -->
+        <div class="media-preview-strip" id="mediaPreviewStrip">
+          <img id="mediaPreviewThumb" src="" alt="Preview" />
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:0.84rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="mediaPreviewTitle">Ready</div>
+            <div style="font-size:0.73rem; color:var(--cyan-light); margin-top:2px;" id="mediaPreviewSub">Select format below to save offline</div>
           </div>
         </div>
 
-        <!-- Clean Download Action Panel (No scary code popups!) -->
-        <div class="dl-result-box" id="dlResultBox">
-          <div style="font-size:0.86rem; font-weight:700; color:var(--success);" id="dlResultTitle">Link Ready for Download</div>
-          <p style="font-size:0.78rem; color:var(--text-secondary);" id="dlResultDesc">
-            Choose a fast download server below or open directly in Viora Player:
+        <!-- Media Category Switcher: Resets options cleanly between Video and MP3/Audio -->
+        <div class="media-type-switch" role="tablist">
+          <button class="type-tab active" id="modeVideoBtn" type="button">🎬 Video (4K / 1080p MP4)</button>
+          <button class="type-tab" id="modeAudioBtn" type="button">🎵 MP3 &amp; Audio Formats</button>
+        </div>
+
+        <!-- Dynamic Format Cards Container (Resets automatically when Video or Audio is selected) -->
+        <div id="formatCardsContainer"></div>
+
+        <!-- Primary Offline Download Button -->
+        <button class="btn-primary" id="startDownloadBtn" style="width:100%; padding:12px; font-size:0.9rem;">
+          ⬇ Download Offline File (<span id="selectedFormatLabel">1080p Full HD (.mp4)</span>)
+        </button>
+
+        <!-- Live Offline Download Status & Progress -->
+        <div class="dl-status-card" id="dlStatusCard">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:0.86rem; color:var(--cyan-light);" id="dlStatusTitle">Preparing Offline File...</strong>
+            <span style="font-size:0.76rem; color:var(--text-secondary);" id="dlStatusPct">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="dlProgressFill"></div>
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-secondary); line-height:1.45;" id="dlStatusMsg"></p>
+        </div>
+
+        <!-- Offline Converter Server Connection -->
+        <div class="server-connect-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="color:var(--text-primary);">Offline Converter Server (YouTube &amp; Instagram)</strong>
+            <span id="apiConnBadge" style="color:var(--warning); font-weight:700;">Not Connected</span>
+          </div>
+          <p style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:8px;">
+            Direct <code>.mp4</code>/<code>.mp3</code> links save offline right away. For YouTube &amp; Instagram links to save directly as offline 4K/MP3 files on your device (never opening YouTube), paste your <code>viora-backend</code> server URL once:
           </p>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;" id="dlActionBtns"></div>
-        </div>
-
-        <!-- Optional Self-Hosted Backend Accordion (Hidden by default) -->
-        <details class="adv-details">
-          <summary>Advanced: Connect Custom API Server (Optional)</summary>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-            <input type="text" id="backendUrlInput" placeholder="https://your-api-server.onrender.com" style="flex:1; min-width:200px; background:var(--bg-surface); border:1px solid var(--border); color:#fff; padding:8px 10px; border-radius:8px; font-size:0.8rem;" />
-            <button class="btn-secondary" id="saveBackendBtn">Save API</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="backendUrlInput" placeholder="https://viora-backend.onrender.com" style="flex:1; min-width:200px; background:var(--bg-surface); border:1px solid var(--border); color:#fff; padding:8px 10px; border-radius:8px; font-size:0.8rem;" />
+            <button class="btn-secondary" id="saveBackendBtn">Connect &amp; Test</button>
           </div>
-        </details>
+        </div>
       </div>
     </section>
 
@@ -1470,7 +1583,7 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.remove("show"), 2500);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2600);
     }
 
     function formatTime(sec) {
@@ -1498,13 +1611,12 @@
     const transformWrap = $("videoTransformWrap");
     const playlist = [];
     let currentIndex = -1;
-    let loopMode = 0; // 0: Off, 1: All, 2: One
+    let loopMode = 0;
     let shuffleOn = false;
     let isLocked = false;
     let activeTrackKey = "";
     let hideControlsTimer = null;
 
-    // Visual State
     let brightnessPct = 100;
     let hdrEnabled = false;
     let zoomScale = 1.0;
@@ -1609,7 +1721,7 @@
 
     video.onerror = () => {
       if (!video.src) return;
-      showToast("Unable to play this link directly. Try another format or local file.");
+      showToast("Unable to play this link directly. Try local file or download offline first.");
     };
 
     function addMediaItems(items, autoPlayFirst = true) {
@@ -1619,7 +1731,6 @@
       if (autoPlayFirst && playlist.length) playIndex(startIdx);
     }
 
-    // File Picker & Drag-Drop
     $("openFilesBtn").onclick = () => $("fileInput").click();
     $("heroSelectBtn").onclick = (e) => { e.stopPropagation(); $("fileInput").click(); };
     $("dropRingBtn").onclick = (e) => { e.stopPropagation(); $("fileInput").click(); };
@@ -1644,14 +1755,12 @@
       if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
     });
 
-    // Demo Video
     const SAMPLE_MP4 = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
     $("emptySampleBtn").onclick = (e) => {
       e.stopPropagation();
       addMediaItems([{ name: "Demo HD Video (MP4)", url: SAMPLE_MP4 }], true);
     };
 
-    // URL Paste & Load
     $("pasteLinkBtn").onclick = async () => {
       try {
         const text = await navigator.clipboard.readText();
@@ -1805,7 +1914,6 @@
       $("muteBtn").textContent = video.muted ? "🔇" : "🔊";
     };
 
-    // Complete Fullscreen (CSS Full-Viewport + Native Fullscreen when supported, keeping custom UI active!)
     async function toggleCompleteFullscreen() {
       const entering = !stageCard.classList.contains("is-fullscreen");
       stageCard.classList.toggle("is-fullscreen", entering);
@@ -1847,7 +1955,6 @@
       if (e.target === $("moreSheetBackdrop")) closeMoreSheet();
     };
 
-    // Aspect Ratio Chips
     document.querySelectorAll("#arChips .opt-chip").forEach((chip) => {
       chip.onclick = () => {
         document.querySelectorAll("#arChips .opt-chip").forEach((c) => {
@@ -1861,7 +1968,6 @@
       };
     });
 
-    // Brightness, HDR & Zoom
     $("brightnessSlider").oninput = (e) => {
       brightnessPct = parseInt(e.target.value, 10);
       applyVideoVisuals();
@@ -1899,7 +2005,6 @@
       showToast("Reset to default");
     };
 
-    // Speed Chips
     document.querySelectorAll("#speedChips .opt-chip").forEach((chip) => {
       chip.onclick = () => {
         document.querySelectorAll("#speedChips .opt-chip").forEach((c) => c.classList.remove("active"));
@@ -1956,7 +2061,6 @@
         }
       }
 
-      // Render active Malayalam/English subtitle cue
       if (subtitlesEnabled && parsedCues.length) {
         const t = cur - subDelaySec;
         const active = parsedCues.find((c) => t >= c.start && t <= c.end);
@@ -2007,7 +2111,7 @@
       video.currentTime = ratio * video.duration;
     });
 
-    // ---------- Reliable Mobile & Desktop Touch/Click Gestures ----------
+    // ---------- Touch/Click Gestures ----------
     const gestureZone = $("gestureZone");
     let lastTapTime = 0;
     let touchStartX = 0;
@@ -2066,7 +2170,6 @@
       }
     }
 
-    // Desktop mouse click
     gestureZone.addEventListener("click", (e) => {
       if (e.pointerType === "touch") return;
       handleZoneTap(e.clientX);
@@ -2143,7 +2246,6 @@
       }
     });
 
-    // Lock Screen
     $("lockBtn").onclick = () => {
       isLocked = true;
       stageCard.classList.add("controls-hidden");
@@ -2343,26 +2445,134 @@
       }
     };
 
-    // ---------- TAB 3: CLEAN BUG-FREE DOWNLOADER ----------
-    let selectedFormat = "mp4-1080";
-    document.querySelectorAll(".q-card").forEach((card) => {
-      card.onclick = () => {
-        document.querySelectorAll(".q-card").forEach((c) => c.classList.remove("selected"));
-        card.classList.add("selected");
-        selectedFormat = card.dataset.format;
-      };
-    });
+    // ==================== TAB 3: OFFLINE DOWNLOADER WITH DYNAMIC RESET ====================
+    const VIDEO_GROUPS = [
+      {
+        label: "Ultra HD & Full HD Video (MP4)",
+        items: [
+          { id: "mp4-2160", title: "4K Ultra HD", meta: "2160p MP4 + AAC", badge: "4K UHD", badgeClass: "uhd", ext: "mp4" },
+          { id: "mp4-1440", title: "2K QHD", meta: "1440p MP4 + AAC", badge: "2K", badgeClass: "uhd", ext: "mp4" },
+          { id: "mp4-1080", title: "1080p Full HD", meta: "1080p MP4 + AAC", badge: "FHD", badgeClass: "", ext: "mp4" },
+          { id: "mp4-720",  title: "720p HD", meta: "720p MP4 Standard", badge: "HD", badgeClass: "", ext: "mp4" },
+          { id: "mp4-480",  title: "480p SD", meta: "480p Data Saver", badge: "SD", badgeClass: "", ext: "mp4" },
+          { id: "mp4-360",  title: "360p Lite", meta: "360p Fast Mobile", badge: "LITE", badgeClass: "", ext: "mp4" }
+        ]
+      }
+    ];
 
-    $("backendUrlInput").value = localStorage.getItem("viora_backend_url") || "";
-    $("saveBackendBtn").onclick = () => {
-      const val = $("backendUrlInput").value.trim().replace(/\/$/, "");
-      localStorage.setItem("viora_backend_url", val);
-      showToast(val ? "Custom API URL saved" : "Custom API URL cleared");
+    const AUDIO_GROUPS = [
+      {
+        label: "MP3 Bitrate Formats",
+        items: [
+          { id: "mp3-320", title: "MP3 — 320 kbps", meta: "Studio Master MP3", badge: "MP3", badgeClass: "uhd", ext: "mp3" },
+          { id: "mp3-256", title: "MP3 — 256 kbps", meta: "High Fidelity MP3", badge: "MP3", badgeClass: "", ext: "mp3" },
+          { id: "mp3-192", title: "MP3 — 192 kbps", meta: "Balanced Quality MP3", badge: "MP3", badgeClass: "", ext: "mp3" },
+          { id: "mp3-128", title: "MP3 — 128 kbps", meta: "Compact Mobile MP3", badge: "MP3", badgeClass: "", ext: "mp3" }
+        ]
+      },
+      {
+        label: "Other Audio Formats (AAC / Lossless / Opus)",
+        items: [
+          { id: "m4a-256",       title: "M4A / AAC Audio", meta: "256kbps Native Apple/Android", badge: "M4A", badgeClass: "", ext: "m4a" },
+          { id: "wav-lossless",  title: "WAV Lossless", meta: "Uncompressed PCM Audio", badge: "WAV", badgeClass: "uhd", ext: "wav" },
+          { id: "flac-lossless", title: "FLAC Lossless", meta: "Hi-Res Lossless Audio", badge: "FLAC", badgeClass: "uhd", ext: "flac" },
+          { id: "ogg-opus",      title: "OGG / Opus", meta: "192kbps High-Clarity Audio", badge: "OGG", badgeClass: "", ext: "ogg" }
+        ]
+      }
+    ];
+
+    let activeMediaMode = "video";
+    let selectedFormatObj = VIDEO_GROUPS[0].items[2]; // Default: 1080p Full HD (.mp4)
+
+    function renderFormatCards(resetToDefault = true) {
+      const groups = activeMediaMode === "video" ? VIDEO_GROUPS : AUDIO_GROUPS;
+      if (resetToDefault) {
+        selectedFormatObj = activeMediaMode === "video" ? VIDEO_GROUPS[0].items[2] : AUDIO_GROUPS[0].items[0];
+      }
+
+      const container = $("formatCardsContainer");
+      container.innerHTML = "";
+
+      groups.forEach((group) => {
+        const cap = document.createElement("div");
+        cap.className = "group-caption";
+        cap.textContent = group.label;
+        container.appendChild(cap);
+
+        const grid = document.createElement("div");
+        grid.className = "quality-grid";
+
+        group.items.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "q-card" + (item.id === selectedFormatObj.id ? " selected" : "");
+          card.innerHTML = `
+            <span class="q-badge ${item.badgeClass}">${item.badge}</span>
+            <div class="q-title">${item.title}</div>
+            <div class="q-meta">${item.meta}</div>
+          `;
+          card.onclick = () => {
+            selectedFormatObj = item;
+            renderFormatCards(false);
+          };
+          grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
+      });
+
+      $("selectedFormatLabel").textContent = `${selectedFormatObj.title} (.${selectedFormatObj.ext})`;
+    }
+
+    $("modeVideoBtn").onclick = () => {
+      activeMediaMode = "video";
+      $("modeVideoBtn").classList.add("active");
+      $("modeAudioBtn").classList.remove("active");
+      $("dlStatusCard").classList.remove("show");
+      renderFormatCards(true);
     };
+
+    $("modeAudioBtn").onclick = () => {
+      activeMediaMode = "audio";
+      $("modeAudioBtn").classList.add("active");
+      $("modeVideoBtn").classList.remove("active");
+      $("dlStatusCard").classList.remove("show");
+      renderFormatCards(true);
+    };
+
+    // Fetch video preview info (via oEmbed for YouTube) & reset format options cleanly
+    async function inspectLinkAndReset() {
+      const rawUrl = $("dlUrlInput").value.trim();
+      if (!rawUrl) return showToast("Paste a link first");
+
+      $("dlStatusCard").classList.remove("show");
+      renderFormatCards(true);
+
+      const ytId = extractYouTubeId(rawUrl);
+      if (ytId) {
+        $("mediaPreviewStrip").classList.add("show");
+        $("mediaPreviewThumb").src = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+        $("mediaPreviewTitle").textContent = `YouTube Video (${ytId})`;
+        $("mediaPreviewSub").textContent = `Options reset — Ready for ${selectedFormatObj.title}`;
+        try {
+          const res = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(rawUrl)}&format=json`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.title) $("mediaPreviewTitle").textContent = data.title;
+          }
+        } catch (_) {}
+      } else {
+        $("mediaPreviewStrip").classList.remove("show");
+      }
+
+      showToast(`Reset — Ready for ${selectedFormatObj.title}`);
+    }
+
+    $("getLinkResetBtn").onclick = inspectLinkAndReset;
+    renderFormatCards(true);
 
     $("dlUrlInput").oninput = () => {
       const u = $("dlUrlInput").value.toLowerCase();
-      let p = "Web";
+      let p = "Direct";
       if (u.includes("youtube.com") || u.includes("youtu.be")) p = "YouTube";
       else if (u.includes("instagram.com")) p = "Instagram";
       else if (u.includes("facebook.com") || u.includes("fb.watch")) p = "Facebook";
@@ -2374,83 +2584,162 @@
     $("dlPasteBtn").onclick = async () => {
       try {
         const text = await navigator.clipboard.readText();
-        $("dlUrlInput").value = text.trim();
-        $("dlUrlInput").dispatchEvent(new Event("input"));
+        if (text) {
+          $("dlUrlInput").value = text.trim();
+          $("dlUrlInput").dispatchEvent(new Event("input"));
+          inspectLinkAndReset();
+        }
       } catch {
+        $("dlUrlInput").focus();
         showToast("Long-press box to Paste");
       }
     };
 
-    $("startDownloadBtn").onclick = () => {
-      const rawUrl = $("dlUrlInput").value.trim();
-      if (!rawUrl) return showToast("Paste a video link first");
+    // Backend Server Save & Health Test
+    const savedBackend = localStorage.getItem("viora_backend_url") || "";
+    $("backendUrlInput").value = savedBackend;
+    if (savedBackend) {
+      $("apiConnBadge").textContent = "Saved";
+      $("apiConnBadge").style.color = "var(--cyan-light)";
+    }
 
-      // Direct media file link
-      if (/\.(mp4|webm|mp3|m4a|mov)(\?|$)/i.test(rawUrl)) {
-        const a = document.createElement("a");
-        a.href = rawUrl;
-        a.download = "";
-        a.target = "_blank";
-        a.click();
-        showToast("Starting direct download...");
+    $("saveBackendBtn").onclick = async () => {
+      const base = $("backendUrlInput").value.trim().replace(/\/$/, "");
+      localStorage.setItem("viora_backend_url", base);
+      if (!base) {
+        $("apiConnBadge").textContent = "Not Connected";
+        $("apiConnBadge").style.color = "var(--warning)";
+        return showToast("Server URL cleared");
+      }
+      $("apiConnBadge").textContent = "Testing...";
+      try {
+        const res = await fetch(`${base}/health`);
+        if (res.ok) {
+          $("apiConnBadge").textContent = "Connected ✓";
+          $("apiConnBadge").style.color = "var(--success)";
+          showToast("Offline Converter Server Connected!");
+        } else {
+          throw new Error();
+        }
+      } catch {
+        $("apiConnBadge").textContent = "Offline / Sleeping";
+        $("apiConnBadge").style.color = "var(--danger)";
+        showToast("Server saved — wake it up or check URL");
+      }
+    };
+
+    function triggerBlobSave(blob, filename) {
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+    }
+
+    async function fetchAndSaveOffline(endpointUrl, fallbackFilename) {
+      const card = $("dlStatusCard");
+      const title = $("dlStatusTitle");
+      const pct = $("dlStatusPct");
+      const fill = $("dlProgressFill");
+      const msg = $("dlStatusMsg");
+      const btn = $("startDownloadBtn");
+
+      card.classList.add("show");
+      btn.disabled = true;
+      title.style.color = "var(--cyan-light)";
+      title.textContent = `Downloading ${selectedFormatObj.title} offline...`;
+      pct.textContent = "Working...";
+      fill.style.width = "25%";
+      msg.textContent = "Saving offline file directly to your device (do not close this tab)...";
+
+      try {
+        const response = await fetch(endpointUrl);
+        if (!response.ok) {
+          let errDetail = `Server error (${response.status})`;
+          try {
+            const j = await response.json();
+            if (j.detail) errDetail = j.detail;
+          } catch (_) {}
+          throw new Error(errDetail);
+        }
+
+        let filename = fallbackFilename;
+        const disp = response.headers.get("Content-Disposition");
+        if (disp) {
+          const matchUtf = disp.match(/filename\*=UTF-8''([^;]+)/i);
+          const matchPlain = disp.match(/filename="?([^";]+)"?/i);
+          if (matchUtf) filename = decodeURIComponent(matchUtf[1]);
+          else if (matchPlain) filename = matchPlain[1];
+        }
+
+        const total = parseInt(response.headers.get("Content-Length") || "0", 10);
+        if (response.body && total > 0) {
+          const reader = response.body.getReader();
+          const chunks = [];
+          let received = 0;
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            chunks.push(value);
+            received += value.length;
+            const p = Math.min(99, Math.round((received / total) * 100));
+            pct.textContent = `${p}%`;
+            fill.style.width = `${p}%`;
+          }
+          const blob = new Blob(chunks);
+          triggerBlobSave(blob, filename);
+        } else {
+          fill.style.width = "85%";
+          const blob = await response.blob();
+          triggerBlobSave(blob, filename);
+        }
+
+        fill.style.width = "100%";
+        pct.textContent = "100%";
+        title.style.color = "var(--success)";
+        title.textContent = `Saved Offline: ${filename}`;
+        msg.textContent = "Saved to your device's Downloads folder! You can play it offline anytime in the Player tab.";
+        showToast("Offline file saved to device!");
+      } catch (err) {
+        fill.style.width = "0%";
+        pct.textContent = "Failed";
+        title.style.color = "var(--danger)";
+        title.textContent = "Download Could Not Complete";
+        msg.textContent = err.message || "Check your Offline Converter Server connection below.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    $("startDownloadBtn").onclick = async () => {
+      const rawUrl = $("dlUrlInput").value.trim();
+      if (!rawUrl) return showToast("Paste a video or YouTube link first");
+
+      if (/\.(mp4|webm|mp3|m4a|wav|flac|ogg|mov)(\?|$)/i.test(rawUrl)) {
+        const cleanName = rawUrl.split("/").pop().split("?")[0] || `viora-media.${selectedFormatObj.ext}`;
+        await fetchAndSaveOffline(rawUrl, cleanName);
         return;
       }
 
       const customApi = $("backendUrlInput").value.trim().replace(/\/$/, "");
-      const box = $("dlResultBox");
-      const btns = $("dlActionBtns");
-      btns.innerHTML = "";
-      box.classList.add("show");
-
-      const isAudio = selectedFormat.startsWith("mp3");
-      const fmtLabel = isAudio ? "MP3 Audio" : selectedFormat.toUpperCase();
-
-      if (customApi) {
-        $("dlResultTitle").textContent = `Custom API Ready (${fmtLabel})`;
-        $("dlResultDesc").textContent = "Tap below to download via your connected server:";
-        const apiBtn = document.createElement("a");
-        apiBtn.className = "btn-primary";
-        apiBtn.style.textDecoration = "none";
-        apiBtn.href = `${customApi}/api/download?url=${encodeURIComponent(rawUrl)}&format=${encodeURIComponent(selectedFormat)}`;
-        apiBtn.target = "_blank";
-        apiBtn.textContent = `⬇ Download ${fmtLabel}`;
-        btns.appendChild(apiBtn);
-      } else {
-        $("dlResultTitle").textContent = `Ready to Download (${fmtLabel})`;
-        $("dlResultDesc").textContent = "Tap a fast download mirror below (or play directly inside Viora Player):";
-
-        // Fast zero-setup web downloader handoffs
-        const cobaltBtn = document.createElement("a");
-        cobaltBtn.className = "btn-primary";
-        cobaltBtn.style.textDecoration = "none";
-        cobaltBtn.href = `https://cobalt.tools/#url=${encodeURIComponent(rawUrl)}`;
-        cobaltBtn.target = "_blank";
-        cobaltBtn.rel = "noopener";
-        cobaltBtn.textContent = `⬇ Fast Download (${fmtLabel})`;
-        btns.appendChild(cobaltBtn);
-
-        const ytId = extractYouTubeId(rawUrl);
-        if (ytId) {
-          const mirror2 = document.createElement("a");
-          mirror2.className = "btn-secondary";
-          mirror2.style.textDecoration = "none";
-          mirror2.href = `https://www.ssyoutube.com/watch?v=${ytId}`;
-          mirror2.target = "_blank";
-          mirror2.rel = "noopener";
-          mirror2.textContent = "⬇ Mirror 2 (MP4/MP3)";
-          btns.appendChild(mirror2);
-        }
+      if (!customApi) {
+        const card = $("dlStatusCard");
+        card.classList.add("show");
+        $("dlStatusTitle").style.color = "var(--warning)";
+        $("dlStatusTitle").textContent = "Offline Converter Server Needed";
+        $("dlStatusPct").textContent = "";
+        $("dlProgressFill").style.width = "0%";
+        $("dlStatusMsg").innerHTML = `To save YouTube/Instagram links directly as an offline <b>.${selectedFormatObj.ext}</b> file on your device without opening YouTube, paste your <code>viora-backend</code> server URL in the box below and tap <b>Connect &amp; Test</b>.`;
+        $("backendUrlInput").focus();
+        return;
       }
 
-      // Also offer playing right in Viora Player
-      const playHereBtn = document.createElement("button");
-      playHereBtn.className = "btn-secondary";
-      playHereBtn.textContent = "▶ Play in Viora Player";
-      playHereBtn.onclick = () => {
-        document.querySelector('[data-tab="playerTab"]').click();
-        addMediaItems([{ name: "Stream Media", url: rawUrl }], true);
-      };
-      btns.appendChild(playHereBtn);
+      localStorage.setItem("viora_backend_url", customApi);
+      const apiEndpoint = `${customApi}/api/download?url=${encodeURIComponent(rawUrl)}&format=${encodeURIComponent(selectedFormatObj.id)}`;
+      await fetchAndSaveOffline(apiEndpoint, `viora-${selectedFormatObj.id}.${selectedFormatObj.ext}`);
     };
 
     // Modals
