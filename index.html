@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#090910" />
+  <meta name="theme-color" content="#08080e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Viora Play Studio</title>
@@ -43,18 +43,22 @@
       background: var(--bg-base);
       color: var(--text-primary);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
     }
 
-    /* Compact Header */
+    /* Compact Header with iPhone Safe-Area Top Support */
     .app-header {
-      background: rgba(17, 17, 27, 0.94);
+      background: rgba(17, 17, 27, 0.96);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      padding-top: calc(12px + env(safe-area-inset-top));
+      padding-left: calc(14px + env(safe-area-inset-left));
+      padding-right: calc(14px + env(safe-area-inset-right));
+      padding-bottom: 10px;
       position: sticky;
       top: 0;
       z-index: 40;
@@ -74,6 +78,7 @@
       align-items: center;
       gap: 9px;
       min-width: 0;
+      cursor: pointer;
     }
 
     .brand-logo {
@@ -118,7 +123,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .icon-btn {
@@ -132,7 +137,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
@@ -141,6 +146,12 @@
     .icon-btn:hover {
       background: var(--bg-hover);
       border-color: var(--border-strong);
+    }
+
+    .icon-btn.accent-pill {
+      background: rgba(124, 58, 237, 0.2);
+      border-color: rgba(167, 139, 250, 0.4);
+      color: #e9d5ff;
     }
 
     .badge-count {
@@ -198,7 +209,7 @@
       max-width: 1160px;
       width: 100%;
       margin: 0 auto;
-      padding: 12px 14px 24px 14px;
+      padding: 12px 14px calc(20px + env(safe-area-inset-bottom)) 14px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -212,6 +223,33 @@
     .tab-panel.active {
       display: flex;
       flex-direction: column;
+    }
+
+    /* Single-Video Clean Mode (?v=...) */
+    body.shared-video-mode .app-header,
+    body.shared-video-mode .link-bar-row,
+    body.shared-video-mode #sendToEditorBtn {
+      display: none !important;
+    }
+
+    body.shared-video-mode .main-wrap {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    body.shared-video-mode .stage-card {
+      border-radius: 0;
+      border: none;
+      max-height: 100dvh;
+      min-height: 100dvh;
+      height: 100dvh;
+      aspect-ratio: auto;
+    }
+
+    /* Guest App Mode (#s=...) — Full App visible, Server Address & Settings completely hidden! */
+    body.guest-app-mode #toggleServerSettingsBtn,
+    body.guest-app-mode #privateServerBox {
+      display: none !important;
     }
 
     /* Clean Link Bar on Player Page */
@@ -316,8 +354,8 @@
       user-select: none;
       width: 100%;
       flex: 1;
-      min-height: 320px;
-      max-height: 78vh;
+      min-height: 300px;
+      max-height: 76vh;
       aspect-ratio: 16 / 9;
       display: flex;
       align-items: center;
@@ -406,8 +444,8 @@
     .empty-overlay {
       position: absolute;
       inset: 0;
-      z-index: 15;
-      background: radial-gradient(circle at center, rgba(28, 25, 48, 0.94), rgba(8, 8, 14, 0.98));
+      z-index: 20;
+      background: radial-gradient(circle at center, #1b1830 0%, #090910 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -450,14 +488,21 @@
     }
 
     .yt-top-bar {
-      background: rgba(15, 15, 25, 0.92);
+      background: rgba(15, 15, 25, 0.94);
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 8px 12px;
+      padding-top: calc(8px + env(safe-area-inset-top));
+      padding-left: 12px;
+      padding-right: 12px;
+      padding-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       font-size: 0.78rem;
+    }
+
+    body:not(.shared-video-mode) .stage-card:not(.is-fullscreen) .yt-top-bar {
+      padding-top: 8px;
     }
 
     .btn-yt-ext {
@@ -468,6 +513,17 @@
       border-radius: 7px;
       font-weight: 600;
       font-size: 0.74rem;
+    }
+
+    .btn-yt-share {
+      background: rgba(6, 182, 212, 0.22);
+      color: var(--cyan-light);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.74rem;
+      cursor: pointer;
     }
 
     .btn-yt-close {
@@ -503,6 +559,11 @@
       transition: opacity 0.22s ease;
     }
 
+    .stage-card.is-fullscreen .player-hud-top,
+    body.shared-video-mode .player-hud-top {
+      padding-top: calc(12px + env(safe-area-inset-top));
+    }
+
     .stage-card.controls-hidden .player-hud-top {
       opacity: 0;
       pointer-events: none;
@@ -526,7 +587,7 @@
     }
 
     .hud-pill-btn {
-      background: rgba(20, 20, 32, 0.78);
+      background: rgba(20, 20, 32, 0.82);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: #fff;
@@ -571,7 +632,7 @@
 
     #unlockBtn {
       position: absolute;
-      top: 14px;
+      top: calc(14px + env(safe-area-inset-top));
       left: 14px;
       z-index: 30;
       background: rgba(124, 58, 237, 0.94);
@@ -994,7 +1055,6 @@
       white-space: nowrap;
     }
 
-    /* Detected Video Preview Card */
     .media-preview-strip {
       display: none;
       align-items: center;
@@ -1019,7 +1079,6 @@
       flex-shrink: 0;
     }
 
-    /* Video vs MP3/Audio Category Switcher */
     .media-type-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1117,7 +1176,6 @@
       color: var(--text-secondary);
     }
 
-    /* Offline Download Status & Progress Box */
     .dl-status-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
@@ -1148,13 +1206,19 @@
       transition: width 0.25s ease;
     }
 
+    /* Private Admin Server Box (Hidden by default from visitors!) */
     .server-connect-box {
+      display: none;
       margin-top: 14px;
       background: var(--bg-elevated);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 11px;
       padding: 12px;
       font-size: 0.8rem;
+    }
+
+    .server-connect-box.unlocked {
+      display: block;
     }
 
     #toast {
@@ -1186,7 +1250,7 @@
   <!-- Header -->
   <header class="app-header">
     <div class="header-top">
-      <div class="brand">
+      <div class="brand" id="brandTapArea" title="Viora Play Studio">
         <div class="brand-logo" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
             <defs>
@@ -1206,6 +1270,9 @@
       </div>
 
       <div class="header-actions">
+        <button class="icon-btn accent-pill" id="shareAppHeaderBtn" title="Share Full App with Friends">
+          🔗 Share App
+        </button>
         <button class="icon-btn" id="openQueueBtn" title="Video Playlist Queue">
           Queue <span class="badge-count" id="playlistCount">0</span>
         </button>
@@ -1263,6 +1330,7 @@
         <div class="player-hud-top" id="playerHudTop">
           <div class="hud-title" id="hudVideoTitle">Viora Play Studio</div>
           <div class="hud-top-btns">
+            <button class="hud-pill-btn" id="shareVideoBtn" title="Share Video Link">🔗 Share</button>
             <button class="hud-pill-btn" id="lockBtn" title="Lock Screen">🔒</button>
             <button class="hud-pill-btn" id="openMoreBtn" title="More Video Controls">⋮ More</button>
           </div>
@@ -1288,8 +1356,9 @@
           <div class="yt-top-bar">
             <span style="color:#fde68a; font-weight:600;">YouTube Player</span>
             <div style="display:flex; gap:6px;">
-              <a id="ytExternalLink" href="https://youtube.com" target="_blank" rel="noopener" class="btn-yt-ext">Open App</a>
-              <button id="ytFsBtn" class="btn-yt-close">⛶ Fullscreen</button>
+              <button id="ytShareBtn" class="btn-yt-share">🔗 Share Video</button>
+              <a id="ytExternalLink" href="https://youtube.com" target="_blank" rel="noopener" class="btn-yt-ext">YouTube</a>
+              <button id="ytFsBtn" class="btn-yt-close">⛶ Full</button>
               <button id="closeYtBtn" class="btn-yt-close">✕</button>
             </div>
           </div>
@@ -1387,6 +1456,7 @@
                 <button class="opt-chip" data-spd="2">2x</button>
               </div>
               <div class="chip-wrap" style="margin-top:8px;">
+                <button class="opt-chip" id="shareInMoreBtn">🔗 Share Video Link</button>
                 <button class="opt-chip" id="loopBtn">🔁 Loop: Off</button>
                 <button class="opt-chip" id="pipBtn">📺 PiP</button>
                 <button class="opt-chip" id="shotBtn">📸 Snapshot</button>
@@ -1471,10 +1541,15 @@
     <!-- ==================== TAB 3: OFFLINE VIDEO & AUDIO DOWNLOADER ==================== -->
     <section id="downloaderTab" class="tab-panel">
       <div class="studio-card">
-        <h2 class="section-title">Offline Video & Audio Downloader</h2>
-        <p class="section-sub">Save YouTube, Instagram, or Direct links directly to your device as offline MP4 (up to 4K) or MP3 / M4A / WAV / FLAC files.</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+          <h2 class="section-title" style="margin-bottom:0;">Offline Video & Audio Downloader</h2>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="icon-btn accent-pill" id="shareAppDlBtn" style="height:30px; padding:0 10px; font-size:0.74rem;">🔗 Share App</button>
+            <button class="icon-btn" id="toggleServerSettingsBtn" title="Server Setup" style="height:30px; padding:0 8px; font-size:0.72rem; opacity:0.65;">⚙️</button>
+          </div>
+        </div>
+        <p class="section-sub">Save videos or MP3 audio files directly to your device for offline playback.</p>
 
-        <!-- Link Input Row -->
         <div class="dl-input-row">
           <div class="dl-input-wrap">
             <input type="text" id="dlUrlInput" placeholder="Paste YouTube, Instagram or MP4/MP3 URL..." />
@@ -1484,7 +1559,6 @@
           <button class="btn-primary" id="getLinkResetBtn" style="padding:9px 14px;">Get Link</button>
         </div>
 
-        <!-- Detected Video Info Strip (Shows Title + Thumbnail without redirecting) -->
         <div class="media-preview-strip" id="mediaPreviewStrip">
           <img id="mediaPreviewThumb" src="" alt="Preview" />
           <div style="min-width:0; flex:1;">
@@ -1493,21 +1567,17 @@
           </div>
         </div>
 
-        <!-- Media Category Switcher: Resets options cleanly between Video and MP3/Audio -->
         <div class="media-type-switch" role="tablist">
           <button class="type-tab active" id="modeVideoBtn" type="button">🎬 Video (4K / 1080p MP4)</button>
           <button class="type-tab" id="modeAudioBtn" type="button">🎵 MP3 &amp; Audio Formats</button>
         </div>
 
-        <!-- Dynamic Format Cards Container (Resets automatically when Video or Audio is selected) -->
         <div id="formatCardsContainer"></div>
 
-        <!-- Primary Offline Download Button -->
         <button class="btn-primary" id="startDownloadBtn" style="width:100%; padding:12px; font-size:0.9rem;">
           ⬇ Download Offline File (<span id="selectedFormatLabel">1080p Full HD (.mp4)</span>)
         </button>
 
-        <!-- Live Offline Download Status & Progress -->
         <div class="dl-status-card" id="dlStatusCard">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <strong style="font-size:0.86rem; color:var(--cyan-light);" id="dlStatusTitle">Preparing Offline File...</strong>
@@ -1519,17 +1589,18 @@
           <p style="font-size:0.78rem; color:var(--text-secondary); line-height:1.45;" id="dlStatusMsg"></p>
         </div>
 
-        <!-- Offline Converter Server Connection -->
-        <div class="server-connect-box">
+        <!-- Private Owner Server Box (Completely hidden in Guest/Shared App mode!) -->
+        <div class="server-connect-box" id="privateServerBox">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <strong style="color:var(--text-primary);">Offline Converter Server (YouTube &amp; Instagram)</strong>
+            <strong style="color:var(--text-primary);">Private Converter Server (Owner Only)</strong>
             <span id="apiConnBadge" style="color:var(--warning); font-weight:700;">Not Connected</span>
           </div>
-          <p style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:8px;">
-            Direct <code>.mp4</code>/<code>.mp3</code> links save offline right away. For YouTube &amp; Instagram links to save directly as offline 4K/MP3 files on your device (never opening YouTube), paste your <code>viora-backend</code> server URL once:
+          <p style="font-size:0.74rem; color:var(--text-secondary); margin-bottom:8px;">
+            When you tap <b>🔗 Share App</b>, your server connects silently in the background for your friends while keeping this box and address completely hidden from them.
           </p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="text" id="backendUrlInput" placeholder="https://viora-backend.onrender.com" style="flex:1; min-width:200px; background:var(--bg-surface); border:1px solid var(--border); color:#fff; padding:8px 10px; border-radius:8px; font-size:0.8rem;" />
+            <input type="password" id="backendUrlInput" placeholder="https://your-server.onrender.com" style="flex:1; min-width:200px; background:var(--bg-surface); border:1px solid var(--border); color:#fff; padding:8px 10px; border-radius:8px; font-size:0.8rem;" />
+            <button class="btn-secondary" id="toggleRevealUrlBtn" title="Show/Hide URL">👁</button>
             <button class="btn-secondary" id="saveBackendBtn">Connect &amp; Test</button>
           </div>
         </div>
@@ -1537,6 +1608,24 @@
     </section>
 
   </main>
+
+  <!-- Share Modal (Supports BOTH Full App Invite Link and Single Video Link) -->
+  <div class="modal-backdrop" id="shareModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong id="shareModalTitle">🔗 Share Viora Play Studio App</strong>
+        <button class="icon-btn" id="closeShareBtn">✕</button>
+      </div>
+      <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:10px; line-height:1.5;" id="shareModalDesc">
+        Friends who open this link get the full <b>Player, Editor &amp; Downloader</b> to watch videos and download MP3s/MP4s — while your Render server address stays <b>completely hidden</b>.
+      </p>
+      <div style="display:flex; gap:8px; align-items:center; background:var(--bg-elevated); border:1px solid var(--border-strong); padding:8px 10px; border-radius:10px; margin-bottom:12px;">
+        <input type="text" id="generatedShareUrl" readonly style="flex:1; background:transparent; border:none; color:var(--cyan-light); font-size:0.8rem; outline:none;" />
+        <button class="btn-primary" id="copyShareLinkBtn" style="padding:7px 12px;">Copy</button>
+      </div>
+      <button class="btn-secondary" id="nativeShareBtn" style="width:100%;">📤 Share via WhatsApp / Apps</button>
+    </div>
+  </div>
 
   <!-- Queue Modal -->
   <div class="modal-backdrop" id="queueModal">
@@ -1568,7 +1657,8 @@
         • <b>Swipe Left Side Up/Down:</b> Brightness (30% – 200%)<br/>
         • <b>Swipe Right Side Up/Down:</b> Volume (0% – 100%)<br/>
         • <b>Pinch with Two Fingers:</b> Zoom up to 3.0x & Drag<br/>
-        • <b>⋮ More Button (Inside Video):</b> Aspect Ratio, HDR, Zoom, and Malayalam Subtitles (.srt / .vtt)
+        • <b>🔗 Share App:</b> Share the full app with working downloader while hiding your server address<br/>
+        • <b>⋮ More:</b> Aspect Ratio, HDR, Zoom, and Malayalam Subtitles (.srt / .vtt)
       </p>
     </div>
   </div>
@@ -1611,11 +1701,17 @@
     const transformWrap = $("videoTransformWrap");
     const playlist = [];
     let currentIndex = -1;
+    let currentMediaSourceUrl = "";
+    let currentMediaTitle = "Viora Play Studio";
     let loopMode = 0;
     let shuffleOn = false;
     let isLocked = false;
     let activeTrackKey = "";
     let hideControlsTimer = null;
+
+    // Silent Backend Endpoint State (Stored privately for Owner or silently decoded for Guest)
+    let activeBackendEndpoint = "";
+    let isGuestAppMode = false;
 
     let brightnessPct = 100;
     let hdrEnabled = false;
@@ -1646,17 +1742,108 @@
 
     function openYouTube(videoId, originalUrl) {
       video.pause();
+      currentMediaSourceUrl = originalUrl || `https://www.youtube.com/watch?v=${videoId}`;
+      currentMediaTitle = `YouTube Video (${videoId})`;
       $("emptyOverlay").classList.add("hidden");
       $("ytFrame").src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
-      $("ytExternalLink").href = originalUrl || `https://www.youtube.com/watch?v=${videoId}`;
+      $("ytExternalLink").href = currentMediaSourceUrl;
       $("ytContainer").classList.add("active");
-      $("hudVideoTitle").textContent = `YouTube (${videoId})`;
+      $("hudVideoTitle").textContent = currentMediaTitle;
     }
 
     $("closeYtBtn").onclick = () => {
       $("ytFrame").src = "";
       $("ytContainer").classList.remove("active");
+      currentMediaSourceUrl = "";
       if (!video.src) $("emptyOverlay").classList.remove("hidden");
+    };
+
+    // ---------- Encoding / Decoding Helpers for Clean App & Video Sharing ----------
+    function encodePayload(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodePayload(str) {
+      try {
+        let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch {
+        return null;
+      }
+    }
+
+    // 1. Share Full App Link (Includes Player, Editor & Working Downloader while hiding Render address!)
+    function openShareAppModal() {
+      const baseUrl = window.location.origin + window.location.pathname;
+      const endpoint = (activeBackendEndpoint || $("backendUrlInput").value.trim()).replace(/\/$/, "");
+      let inviteUrl = baseUrl;
+      if (endpoint) {
+        const token = encodePayload({ a: endpoint, g: 1 });
+        inviteUrl = `${baseUrl}#s=${token}`;
+      }
+      $("shareModalTitle").textContent = "🔗 Share Viora Play Studio App";
+      $("shareModalDesc").innerHTML = "Anyone who opens this link gets the <b>full app (Player, Editor &amp; Downloader)</b> to watch videos and download MP3/MP4 files — while your server address stays <b>completely hidden</b>.";
+      $("generatedShareUrl").value = inviteUrl;
+      $("shareModal").classList.add("open");
+    }
+
+    $("shareAppHeaderBtn").onclick = openShareAppModal;
+    $("shareAppDlBtn").onclick = openShareAppModal;
+
+    // 2. Share Single Video Link (Clean Distraction-Free Player for one video)
+    function openShareVideoModal() {
+      const activeUrl = currentMediaSourceUrl || $("playerUrlInput").value.trim();
+      if (!activeUrl) {
+        return openShareAppModal();
+      }
+      if (activeUrl.startsWith("blob:")) {
+        return showToast("Local phone files cannot be shared via URL — paste a YouTube or web video link");
+      }
+      const token = encodePayload({ u: activeUrl, t: currentMediaTitle || "Shared Video" });
+      const baseUrl = window.location.origin + window.location.pathname;
+      $("shareModalTitle").textContent = "🔗 Share Clean Video Link";
+      $("shareModalDesc").innerHTML = "Anyone who opens this link will see <b>only this video player</b> — all tabs and settings stay completely hidden.";
+      $("generatedShareUrl").value = `${baseUrl}?v=${token}`;
+      $("shareModal").classList.add("open");
+    }
+
+    $("shareVideoBtn").onclick = openShareVideoModal;
+    $("ytShareBtn").onclick = openShareVideoModal;
+    $("shareInMoreBtn").onclick = () => {
+      closeMoreSheet();
+      openShareVideoModal();
+    };
+    $("closeShareBtn").onclick = () => $("shareModal").classList.remove("open");
+
+    $("copyShareLinkBtn").onclick = async () => {
+      const link = $("generatedShareUrl").value;
+      try {
+        await navigator.clipboard.writeText(link);
+        showToast("Share link copied!");
+      } catch {
+        $("generatedShareUrl").select();
+        document.execCommand("copy");
+        showToast("Share link copied!");
+      }
+    };
+
+    $("nativeShareBtn").onclick = async () => {
+      const link = $("generatedShareUrl").value;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Viora Play Studio", url: link });
+        } catch (_) {}
+      } else {
+        $("copyShareLinkBtn").click();
+      }
     };
 
     // ---------- Queue & Playback ----------
@@ -1690,6 +1877,8 @@
       if (idx < 0 || idx >= playlist.length) return;
       currentIndex = idx;
       const item = playlist[idx];
+      currentMediaSourceUrl = item.url;
+      currentMediaTitle = item.name;
       renderPlaylist();
 
       const ytId = extractYouTubeId(item.url);
@@ -2445,7 +2634,7 @@
       }
     };
 
-    // ==================== TAB 3: OFFLINE DOWNLOADER WITH DYNAMIC RESET ====================
+    // ==================== TAB 3: OFFLINE DOWNLOADER ====================
     const VIDEO_GROUPS = [
       {
         label: "Ultra HD & Full HD Video (MP4)",
@@ -2482,7 +2671,7 @@
     ];
 
     let activeMediaMode = "video";
-    let selectedFormatObj = VIDEO_GROUPS[0].items[2]; // Default: 1080p Full HD (.mp4)
+    let selectedFormatObj = VIDEO_GROUPS[0].items[2];
 
     function renderFormatCards(resetToDefault = true) {
       const groups = activeMediaMode === "video" ? VIDEO_GROUPS : AUDIO_GROUPS;
@@ -2539,7 +2728,6 @@
       renderFormatCards(true);
     };
 
-    // Fetch video preview info (via oEmbed for YouTube) & reset format options cleanly
     async function inspectLinkAndReset() {
       const rawUrl = $("dlUrlInput").value.trim();
       if (!rawUrl) return showToast("Paste a link first");
@@ -2595,16 +2783,92 @@
       }
     };
 
-    // Backend Server Save & Health Test
-    const savedBackend = localStorage.getItem("viora_backend_url") || "";
-    $("backendUrlInput").value = savedBackend;
-    if (savedBackend) {
-      $("apiConnBadge").textContent = "Saved";
-      $("apiConnBadge").style.color = "var(--cyan-light)";
+    // ---------- Private Owner Server Setup vs Silent Guest Mode ----------
+    function initializeAppSession() {
+      const hash = window.location.hash || "";
+      const hashMatch = hash.match(/[#&]s=([^&]+)/);
+      if (hashMatch) {
+        const decoded = decodePayload(hashMatch[1]);
+        if (decoded) {
+          isGuestAppMode = true;
+          document.body.classList.add("guest-app-mode");
+          if (decoded.a) {
+            activeBackendEndpoint = decoded.a.replace(/\/$/, "");
+            try { sessionStorage.setItem("viora_guest_ep", activeBackendEndpoint); } catch (_) {}
+          }
+          // Clean the URL hash from address bar so even the token isn't lingering visibly
+          try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (_) {}
+        }
+      }
+
+      if (isGuestAppMode) {
+        $("backendUrlInput").value = "";
+        return;
+      }
+
+      // Check if previously opened in guest session
+      try {
+        const guestEp = sessionStorage.getItem("viora_guest_ep");
+        if (guestEp) {
+          isGuestAppMode = true;
+          document.body.classList.add("guest-app-mode");
+          activeBackendEndpoint = guestEp;
+          $("backendUrlInput").value = "";
+          return;
+        }
+      } catch (_) {}
+
+      // Owner mode: load saved private server from owner's browser
+      const savedOwnerUrl = (localStorage.getItem("viora_backend_url") || "").replace(/\/$/, "");
+      if (savedOwnerUrl) {
+        activeBackendEndpoint = savedOwnerUrl;
+        $("backendUrlInput").value = savedOwnerUrl;
+        $("apiConnBadge").textContent = "Saved";
+        $("apiConnBadge").style.color = "var(--cyan-light)";
+      }
+
+      // Check single-video clean share link (?v=...)
+      const params = new URLSearchParams(window.location.search);
+      const vidToken = params.get("v");
+      if (vidToken) {
+        const payload = decodePayload(vidToken);
+        if (payload && payload.u) {
+          document.body.classList.add("shared-video-mode");
+          addMediaItems([{ name: payload.t || "Shared Video", url: payload.u }], true);
+        }
+      }
     }
 
+    initializeAppSession();
+
+    $("toggleServerSettingsBtn").onclick = () => {
+      if (isGuestAppMode) return;
+      $("privateServerBox").classList.toggle("unlocked");
+    };
+
+    let brandTaps = 0;
+    $("brandTapArea").onclick = () => {
+      if (isGuestAppMode) return;
+      brandTaps++;
+      clearTimeout($("brandTapArea")._t);
+      $("brandTapArea")._t = setTimeout(() => { brandTaps = 0; }, 1500);
+      if (brandTaps >= 5) {
+        brandTaps = 0;
+        document.querySelector('[data-tab="downloaderTab"]').click();
+        $("privateServerBox").classList.add("unlocked");
+        showToast("Private Server Panel Unlocked");
+      }
+    };
+
+    $("toggleRevealUrlBtn").onclick = () => {
+      const inp = $("backendUrlInput");
+      inp.type = inp.type === "password" ? "text" : "password";
+    };
+
     $("saveBackendBtn").onclick = async () => {
+      if (isGuestAppMode) return;
       const base = $("backendUrlInput").value.trim().replace(/\/$/, "");
+      activeBackendEndpoint = base;
       localStorage.setItem("viora_backend_url", base);
       if (!base) {
         $("apiConnBadge").textContent = "Not Connected";
@@ -2617,7 +2881,7 @@
         if (res.ok) {
           $("apiConnBadge").textContent = "Connected ✓";
           $("apiConnBadge").style.color = "var(--success)";
-          showToast("Offline Converter Server Connected!");
+          showToast("Private Server Connected! Now tap 🔗 Share App to share.");
         } else {
           throw new Error();
         }
@@ -2658,7 +2922,7 @@
       try {
         const response = await fetch(endpointUrl);
         if (!response.ok) {
-          let errDetail = `Server error (${response.status})`;
+          let errDetail = `Download failed (${response.status})`;
           try {
             const j = await response.json();
             if (j.detail) errDetail = j.detail;
@@ -2708,7 +2972,7 @@
         pct.textContent = "Failed";
         title.style.color = "var(--danger)";
         title.textContent = "Download Could Not Complete";
-        msg.textContent = err.message || "Check your Offline Converter Server connection below.";
+        msg.textContent = err.message || "Unable to download this file right now.";
       } finally {
         btn.disabled = false;
       }
@@ -2724,21 +2988,28 @@
         return;
       }
 
-      const customApi = $("backendUrlInput").value.trim().replace(/\/$/, "");
-      if (!customApi) {
+      const apiBase = (activeBackendEndpoint || (!isGuestAppMode ? $("backendUrlInput").value.trim() : "")).replace(/\/$/, "");
+      if (!apiBase) {
+        if (!isGuestAppMode) {
+          $("privateServerBox").classList.add("unlocked");
+          $("backendUrlInput").focus();
+        }
         const card = $("dlStatusCard");
         card.classList.add("show");
         $("dlStatusTitle").style.color = "var(--warning)";
-        $("dlStatusTitle").textContent = "Offline Converter Server Needed";
+        $("dlStatusTitle").textContent = "Service Unavailable";
         $("dlStatusPct").textContent = "";
         $("dlProgressFill").style.width = "0%";
-        $("dlStatusMsg").innerHTML = `To save YouTube/Instagram links directly as an offline <b>.${selectedFormatObj.ext}</b> file on your device without opening YouTube, paste your <code>viora-backend</code> server URL in the box below and tap <b>Connect &amp; Test</b>.`;
-        $("backendUrlInput").focus();
+        $("dlStatusMsg").textContent = isGuestAppMode
+          ? "Please ask the app owner for an updated invite link to download social media links."
+          : "Connect your private server URL in the box below once, then use 🔗 Share App to share with friends.";
         return;
       }
 
-      localStorage.setItem("viora_backend_url", customApi);
-      const apiEndpoint = `${customApi}/api/download?url=${encodeURIComponent(rawUrl)}&format=${encodeURIComponent(selectedFormatObj.id)}`;
+      if (!isGuestAppMode) {
+        localStorage.setItem("viora_backend_url", apiBase);
+      }
+      const apiEndpoint = `${apiBase}/api/download?url=${encodeURIComponent(rawUrl)}&format=${encodeURIComponent(selectedFormatObj.id)}`;
       await fetchAndSaveOffline(apiEndpoint, `viora-${selectedFormatObj.id}.${selectedFormatObj.ext}`);
     };
 
