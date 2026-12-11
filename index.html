@@ -4,8 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#08080e" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Viora Play" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
   <title>Viora Play Studio</title>
   <style>
     :root {
@@ -49,15 +55,15 @@
       overflow-x: hidden;
     }
 
-    /* Compact Header with iPhone Safe-Area Top Support */
+    /* Compact Header with iPhone Safe-Area Top Support & Clean Mobile Spacing */
     .app-header {
       background: rgba(17, 17, 27, 0.96);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      padding-top: calc(12px + env(safe-area-inset-top));
-      padding-left: calc(14px + env(safe-area-inset-left));
-      padding-right: calc(14px + env(safe-area-inset-right));
+      padding-top: calc(10px + env(safe-area-inset-top));
+      padding-left: calc(12px + env(safe-area-inset-left));
+      padding-right: calc(12px + env(safe-area-inset-right));
       padding-bottom: 10px;
       position: sticky;
       top: 0;
@@ -70,37 +76,46 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       min-width: 0;
       cursor: pointer;
+      flex-shrink: 1;
     }
 
     .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(145deg, #1b1630, #101c26);
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      overflow: hidden;
       border: 1px solid rgba(139, 92, 246, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      background: #141028;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .brand-title-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      min-width: 0;
     }
 
     .brand-name {
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 700;
       background: linear-gradient(90deg, #fff, #e0e7ff);
       -webkit-background-clip: text;
@@ -109,38 +124,41 @@
     }
 
     .studio-badge {
-      font-size: 0.58rem;
+      font-size: 0.54rem;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 2px 6px;
+      letter-spacing: 0.06em;
+      padding: 2px 5px;
       border-radius: 5px;
       background: rgba(6, 182, 212, 0.16);
       color: var(--cyan-light);
       border: 1px solid rgba(6, 182, 212, 0.35);
       text-transform: uppercase;
+      flex-shrink: 0;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
-      height: 34px;
-      padding: 0 10px;
-      border-radius: 9px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg-elevated);
       color: var(--text-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      font-size: 0.77rem;
+      gap: 4px;
+      font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .icon-btn:hover {
@@ -149,18 +167,29 @@
     }
 
     .icon-btn.accent-pill {
-      background: rgba(124, 58, 237, 0.2);
-      border-color: rgba(167, 139, 250, 0.4);
+      background: rgba(124, 58, 237, 0.22);
+      border-color: rgba(167, 139, 250, 0.42);
       color: #e9d5ff;
+    }
+
+    .icon-btn.install-pill {
+      background: rgba(6, 182, 212, 0.18);
+      border-color: rgba(6, 182, 212, 0.42);
+      color: var(--cyan-light);
     }
 
     .badge-count {
       background: var(--violet);
       color: #fff;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 700;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 99px;
+    }
+
+    @media (max-width: 400px) {
+      .studio-badge { display: none; }
+      .icon-btn { padding: 0 7px; font-size: 0.72rem; }
     }
 
     /* 3-Column Tab Bar */
@@ -876,8 +905,8 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -891,12 +920,53 @@
     .modal-box {
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      max-width: 540px;
+      border-radius: 18px;
+      max-width: 520px;
       width: 100%;
-      max-height: 82vh;
+      max-height: 86vh;
       overflow-y: auto;
       padding: 18px;
+    }
+
+    /* Quick 1-Click Share Download Sheet */
+    .quick-dl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .quick-dl-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: all 0.16s ease;
+    }
+
+    .quick-dl-btn:hover, .quick-dl-btn:active {
+      border-color: var(--cyan);
+      background: rgba(6, 182, 212, 0.14);
+    }
+
+    .quick-dl-btn.primary-audio {
+      border-color: rgba(167, 139, 250, 0.5);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.24), rgba(6, 182, 212, 0.12));
+    }
+
+    .quick-dl-btn strong {
+      font-size: 0.86rem;
+    }
+
+    .quick-dl-btn span {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
     }
 
     .pl-item {
@@ -1096,7 +1166,7 @@
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -1124,18 +1194,27 @@
 
     .quality-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 9px;
       margin-bottom: 12px;
     }
 
+    @media (min-width: 720px) {
+      .quality-grid {
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      }
+    }
+
+    /* Clean Flex Header inside Format Cards (Prevents Badge Overlapping Text!) */
     .q-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 11px;
       cursor: pointer;
-      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
       transition: all 0.16s ease;
     }
 
@@ -1148,16 +1227,21 @@
       background: rgba(6, 182, 212, 0.14);
     }
 
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
     .q-badge {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 800;
       padding: 2px 5px;
       border-radius: 4px;
       background: rgba(124, 58, 237, 0.28);
       color: var(--violet-light);
+      flex-shrink: 0;
     }
 
     .q-badge.uhd {
@@ -1167,12 +1251,12 @@
 
     .q-title {
       font-weight: 700;
-      font-size: 0.88rem;
-      margin-bottom: 3px;
+      font-size: 0.84rem;
+      line-height: 1.2;
     }
 
     .q-meta {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--text-secondary);
     }
 
@@ -1206,7 +1290,7 @@
       transition: width 0.25s ease;
     }
 
-    /* Private Admin Server Box (Hidden by default from visitors!) */
+    /* Private Admin Server Box */
     .server-connect-box {
       display: none;
       margin-top: 14px;
@@ -1219,6 +1303,24 @@
 
     .server-connect-box.unlocked {
       display: block;
+    }
+
+    .step-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      font-size: 0.79rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .step-box strong {
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.83rem;
     }
 
     #toast {
@@ -1252,16 +1354,7 @@
     <div class="header-top">
       <div class="brand" id="brandTapArea" title="Viora Play Studio">
         <div class="brand-logo" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <defs>
-              <linearGradient id="vioraGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#a78bfa"/>
-                <stop offset="100%" stop-color="#22d3ee"/>
-              </linearGradient>
-            </defs>
-            <path d="M4 5L12 19L20 5" stroke="url(#vioraGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <polygon points="10.5,8.5 15.5,11.5 10.5,14.5" fill="url(#vioraGrad)"/>
-          </svg>
+          <img src="./icon-192.png" alt="Viora" onerror="this.style.display='none'" />
         </div>
         <div class="brand-title-row">
           <span class="brand-name">Viora Play</span>
@@ -1270,13 +1363,15 @@
       </div>
 
       <div class="header-actions">
-        <button class="icon-btn accent-pill" id="shareAppHeaderBtn" title="Share Full App with Friends">
-          🔗 Share App
+        <button class="icon-btn install-pill" id="installAppBtn" title="Install App & Share Sheet">
+          📲 Install
         </button>
-        <button class="icon-btn" id="openQueueBtn" title="Video Playlist Queue">
-          Queue <span class="badge-count" id="playlistCount">0</span>
+        <button class="icon-btn accent-pill" id="shareAppHeaderBtn" title="Share App with Friends">
+          🔗 Share
         </button>
-        <button class="icon-btn" id="openHelpBtn" title="Gesture Guide">?</button>
+        <button class="icon-btn" id="openQueueBtn" title="Playlist Queue">
+          <span class="badge-count" id="playlistCount">0</span>
+        </button>
       </div>
     </div>
 
@@ -1345,9 +1440,9 @@
           <p style="font-size:0.82rem; color:var(--text-secondary); max-width:340px;">
             Tap below to pick a video from your phone/PC, drop files here, or paste a link above.
           </p>
-          <div style="display:flex; gap:10px; margin-top:4px;">
+          <div style="display:flex; gap:10px; margin-top:4px; flex-wrap:wrap; justify-content:center;">
             <button class="btn-primary" id="heroSelectBtn">Select Video</button>
-            <button class="btn-secondary" id="emptySampleBtn">Demo Video</button>
+            <button class="btn-secondary" id="heroQuickDlBtn">⚡ Paste &amp; Download</button>
           </div>
         </div>
 
@@ -1356,7 +1451,7 @@
           <div class="yt-top-bar">
             <span style="color:#fde68a; font-weight:600;">YouTube Player</span>
             <div style="display:flex; gap:6px;">
-              <button id="ytShareBtn" class="btn-yt-share">🔗 Share Video</button>
+              <button id="ytShareBtn" class="btn-yt-share">🔗 Share</button>
               <a id="ytExternalLink" href="https://youtube.com" target="_blank" rel="noopener" class="btn-yt-ext">YouTube</a>
               <button id="ytFsBtn" class="btn-yt-close">⛶ Full</button>
               <button id="closeYtBtn" class="btn-yt-close">✕</button>
@@ -1399,7 +1494,7 @@
         <div class="more-sheet-backdrop" id="moreSheetBackdrop">
           <div class="more-sheet" id="moreSheet">
             <div class="sheet-header">
-              <strong style="font-size:0.95rem;">Video Controls & Options</strong>
+              <strong style="font-size:0.95rem;">Video Controls &amp; Options</strong>
               <button class="icon-btn" id="closeMoreBtn">✕</button>
             </div>
 
@@ -1417,7 +1512,7 @@
             </div>
 
             <div>
-              <div class="sheet-section-label"><span>Brightness & HDR</span><span id="brightnessVal">100%</span></div>
+              <div class="sheet-section-label"><span>Brightness &amp; HDR</span><span id="brightnessVal">100%</span></div>
               <div class="range-row">
                 <span>☀️</span>
                 <input type="range" id="brightnessSlider" min="30" max="200" value="100" />
@@ -1446,7 +1541,7 @@
             </div>
 
             <div>
-              <div class="sheet-section-label"><span>Playback Speed & Tools</span></div>
+              <div class="sheet-section-label"><span>Playback Speed &amp; Tools</span></div>
               <div class="chip-wrap" id="speedChips">
                 <button class="opt-chip" data-spd="0.5">0.5x</button>
                 <button class="opt-chip" data-spd="0.75">0.75x</button>
@@ -1503,7 +1598,7 @@
             </div>
 
             <div class="control-box">
-              <label><span>Transform & Speed</span><span id="transformStateLabel">0° | 1x</span></label>
+              <label><span>Transform &amp; Speed</span><span id="transformStateLabel">0° | 1x</span></label>
               <div class="btn-grid">
                 <button class="btn-secondary" id="edRotateBtn">↻ Rotate 90°</button>
                 <button class="btn-secondary" id="edFlipHBtn">⇄ Flip Horizontal</button>
@@ -1513,7 +1608,7 @@
             </div>
 
             <div class="control-box">
-              <label><span>HDR & Color Grade</span></label>
+              <label><span>HDR &amp; Color Grade</span></label>
               <select class="ctrl-select" id="edFilterSelect" style="width:100%;">
                 <option value="none">Original (None)</option>
                 <option value="contrast(1.22) saturate(1.38) brightness(1.08)">HDR Vivid Pro</option>
@@ -1542,17 +1637,17 @@
     <section id="downloaderTab" class="tab-panel">
       <div class="studio-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
-          <h2 class="section-title" style="margin-bottom:0;">Offline Video & Audio Downloader</h2>
+          <h2 class="section-title" style="margin-bottom:0;">Offline Downloader</h2>
           <div style="display:flex; gap:6px; align-items:center;">
-            <button class="icon-btn accent-pill" id="shareAppDlBtn" style="height:30px; padding:0 10px; font-size:0.74rem;">🔗 Share App</button>
+            <button class="icon-btn accent-pill" id="shareAppDlBtn" style="height:30px; padding:0 9px; font-size:0.73rem;">🔗 Share App</button>
             <button class="icon-btn" id="toggleServerSettingsBtn" title="Server Setup" style="height:30px; padding:0 8px; font-size:0.72rem; opacity:0.65;">⚙️</button>
           </div>
         </div>
-        <p class="section-sub">Save videos or MP3 audio files directly to your device for offline playback.</p>
+        <p class="section-sub">Download videos or MP3 songs from YouTube, Instagram, Facebook, X, or any supported site.</p>
 
         <div class="dl-input-row">
           <div class="dl-input-wrap">
-            <input type="text" id="dlUrlInput" placeholder="Paste YouTube, Instagram or MP4/MP3 URL..." />
+            <input type="text" id="dlUrlInput" placeholder="Paste YouTube, Instagram, Facebook URL..." />
             <span class="platform-pill" id="detectedPlatform">Auto</span>
             <button class="pill-mini" id="dlPasteBtn">Paste</button>
           </div>
@@ -1568,14 +1663,14 @@
         </div>
 
         <div class="media-type-switch" role="tablist">
-          <button class="type-tab active" id="modeVideoBtn" type="button">🎬 Video (4K / 1080p MP4)</button>
-          <button class="type-tab" id="modeAudioBtn" type="button">🎵 MP3 &amp; Audio Formats</button>
+          <button class="type-tab active" id="modeVideoBtn" type="button">🎬 Video (4K / 1080p)</button>
+          <button class="type-tab" id="modeAudioBtn" type="button">🎵 MP3 &amp; Audio</button>
         </div>
 
         <div id="formatCardsContainer"></div>
 
-        <button class="btn-primary" id="startDownloadBtn" style="width:100%; padding:12px; font-size:0.9rem;">
-          ⬇ Download Offline File (<span id="selectedFormatLabel">1080p Full HD (.mp4)</span>)
+        <button class="btn-primary" id="startDownloadBtn" style="width:100%; padding:12px; font-size:0.88rem;">
+          ⬇ Download Offline (<span id="selectedFormatLabel">1080p Full HD (.mp4)</span>)
         </button>
 
         <div class="dl-status-card" id="dlStatusCard">
@@ -1589,14 +1684,14 @@
           <p style="font-size:0.78rem; color:var(--text-secondary); line-height:1.45;" id="dlStatusMsg"></p>
         </div>
 
-        <!-- Private Owner Server Box (Completely hidden in Guest/Shared App mode!) -->
+        <!-- Private Owner Server Box -->
         <div class="server-connect-box" id="privateServerBox">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <strong style="color:var(--text-primary);">Private Converter Server (Owner Only)</strong>
             <span id="apiConnBadge" style="color:var(--warning); font-weight:700;">Not Connected</span>
           </div>
           <p style="font-size:0.74rem; color:var(--text-secondary); margin-bottom:8px;">
-            When you tap <b>🔗 Share App</b>, your server connects silently in the background for your friends while keeping this box and address completely hidden from them.
+            Saved privately on your device. When you tap <b>🔗 Share App</b>, friends get working downloads while this box stays completely hidden.
           </p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <input type="password" id="backendUrlInput" placeholder="https://your-server.onrender.com" style="flex:1; min-width:200px; background:var(--bg-surface); border:1px solid var(--border); color:#fff; padding:8px 10px; border-radius:8px; font-size:0.8rem;" />
@@ -1609,7 +1704,112 @@
 
   </main>
 
-  <!-- Share Modal (Supports BOTH Full App Invite Link and Single Video Link) -->
+  <!-- ==================== 1-CLICK QUICK DOWNLOAD POPUP (Triggers on Share from YT/IG/FB/Chrome) ==================== -->
+  <div class="modal-backdrop" id="quickDlModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <strong style="font-size:0.98rem;">⚡ Quick 1-Click Download</strong>
+          <span class="platform-pill" id="qdlPlatform">Link</span>
+        </div>
+        <button class="icon-btn" id="closeQuickDlBtn">✕</button>
+      </div>
+
+      <div class="media-preview-strip show" id="qdlPreviewStrip" style="margin-bottom:10px;">
+        <img id="qdlThumb" src="./icon-192.png" alt="Media" />
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:0.84rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="qdlTitle">Shared Link Detected</div>
+          <div style="font-size:0.72rem; color:var(--text-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="qdlUrlText"></div>
+        </div>
+      </div>
+
+      <div style="font-size:0.76rem; color:var(--text-secondary); margin-bottom:6px; font-weight:600;">
+        Tap any option to save directly to your phone:
+      </div>
+
+      <div class="quick-dl-grid">
+        <button class="quick-dl-btn primary-audio" data-qfmt="mp3-320" data-qext="mp3" data-qname="MP3 320kbps">
+          <strong>🎵 MP3 Audio (Best)</strong>
+          <span>320 kbps High Quality</span>
+        </button>
+        <button class="quick-dl-btn" data-qfmt="mp3-128" data-qext="mp3" data-qname="MP3 128kbps">
+          <strong>🎵 MP3 Fast (Small)</strong>
+          <span>128 kbps Data Saver</span>
+        </button>
+        <button class="quick-dl-btn" data-qfmt="mp4-1080" data-qext="mp4" data-qname="1080p Full HD">
+          <strong>🎬 Video 1080p HD</strong>
+          <span>Full HD MP4 + Audio</span>
+        </button>
+        <button class="quick-dl-btn" data-qfmt="mp4-720" data-qext="mp4" data-qname="720p HD">
+          <strong>🎬 Video 720p Fast</strong>
+          <span>Balanced MP4 Size</span>
+        </button>
+        <button class="quick-dl-btn" data-qfmt="mp4-2160" data-qext="mp4" data-qname="4K Ultra HD">
+          <strong>🎬 Video 4K UHD</strong>
+          <span>2160p Ultra HD MP4</span>
+        </button>
+        <button class="quick-dl-btn" id="qdlPlayBtn">
+          <strong>▶ Play Now</strong>
+          <span>Watch in Viora Player</span>
+        </button>
+      </div>
+
+      <!-- Inline Progress inside Quick Popup -->
+      <div class="dl-status-card" id="qdlStatusCard" style="margin-top:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.84rem; color:var(--cyan-light);" id="qdlStatusTitle">Downloading...</strong>
+          <span style="font-size:0.74rem; color:var(--text-secondary);" id="qdlStatusPct">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="qdlProgressFill"></div>
+        </div>
+        <p style="font-size:0.76rem; color:var(--text-secondary);" id="qdlStatusMsg"></p>
+      </div>
+
+      <button class="btn-secondary" id="qdlMoreFormatsBtn" style="width:100%; margin-top:10px;">
+        More Formats (M4A, WAV, FLAC, 480p...)
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== INSTALL APP & SHARE SHEET SETUP MODAL ==================== -->
+  <div class="modal-backdrop" id="installModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:9px;">
+          <img src="./icon-192.png" alt="Logo" style="width:32px; height:32px; border-radius:8px;" />
+          <strong>Install Viora Play Studio</strong>
+        </div>
+        <button class="icon-btn" id="closeInstallBtn">✕</button>
+      </div>
+
+      <!-- Native Chrome Install Button (Shown when supported on Android/Desktop Chrome) -->
+      <button class="btn-primary" id="nativeInstallTriggerBtn" style="width:100%; padding:12px; margin-bottom:12px; display:none;">
+        📲 Install Viora Play App Now (with Share Menu)
+      </button>
+
+      <div class="step-box">
+        <strong>🤖 Android (Chrome) — Automatic Share Menu</strong>
+        1. Tap <b>Install App</b> above (or Chrome <b>⋮ menu → Install app / Add to Home screen</b>).<br/>
+        2. Once installed with the Viora logo, open <b>YouTube, Instagram, Facebook, or Chrome</b> → tap <b>Share</b> → pick <b>Viora Play</b> for instant 1-click MP3/Video download!
+      </div>
+
+      <div class="step-box">
+        <strong>🍎 iPhone (Safari) — Home Screen + Share Sheet</strong>
+        1. To install app: In Safari tap <b>Share (↑) → Add to Home Screen</b>.<br/>
+        2. To get <b>1-Click Share</b> inside YouTube/Instagram/Facebook on iPhone (1-time Apple Shortcut):<br/>
+        • Open Apple <b>Shortcuts</b> app → tap <b>+</b> → tap <b>(i)</b> at bottom → turn ON <b>"Show in Share Sheet"</b>.<br/>
+        • Add Action <b>"URL Encode"</b> (Input: Shortcut Input).<br/>
+        • Add Action <b>"Open URLs"</b> → paste the trigger link below + insert <b>URL Encoded Text</b> at the end.
+        <div style="display:flex; gap:6px; margin-top:8px;">
+          <input type="text" id="iosShortcutUrl" readonly style="flex:1; background:var(--bg-surface); border:1px solid var(--border); color:var(--cyan-light); padding:6px 8px; border-radius:7px; font-size:0.74rem;" />
+          <button class="pill-mini" id="copyIosTriggerBtn">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share App / Video Modal -->
   <div class="modal-backdrop" id="shareModal">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1617,7 +1817,7 @@
         <button class="icon-btn" id="closeShareBtn">✕</button>
       </div>
       <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:10px; line-height:1.5;" id="shareModalDesc">
-        Friends who open this link get the full <b>Player, Editor &amp; Downloader</b> to watch videos and download MP3s/MP4s — while your Render server address stays <b>completely hidden</b>.
+        Friends who open this link get the full <b>Player, Editor &amp; Downloader</b> and can install the app with the Viora logo — while your server address stays <b>completely hidden</b>.
       </p>
       <div style="display:flex; gap:8px; align-items:center; background:var(--bg-elevated); border:1px solid var(--border-strong); padding:8px 10px; border-radius:10px; margin-bottom:12px;">
         <input type="text" id="generatedShareUrl" readonly style="flex:1; background:transparent; border:none; color:var(--cyan-light); font-size:0.8rem; outline:none;" />
@@ -1644,25 +1844,6 @@
     </div>
   </div>
 
-  <!-- Gesture Help Modal -->
-  <div class="modal-backdrop" id="helpModal">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <strong>Player Gestures & Controls</strong>
-        <button class="icon-btn" id="closeHelpBtn">✕</button>
-      </div>
-      <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6;">
-        • <b>Single Tap:</b> Show / Hide controls<br/>
-        • <b>Double Tap Left / Right:</b> Rewind 10s / Forward 10s<br/>
-        • <b>Swipe Left Side Up/Down:</b> Brightness (30% – 200%)<br/>
-        • <b>Swipe Right Side Up/Down:</b> Volume (0% – 100%)<br/>
-        • <b>Pinch with Two Fingers:</b> Zoom up to 3.0x & Drag<br/>
-        • <b>🔗 Share App:</b> Share the full app with working downloader while hiding your server address<br/>
-        • <b>⋮ More:</b> Aspect Ratio, HDR, Zoom, and Malayalam Subtitles (.srt / .vtt)
-      </p>
-    </div>
-  </div>
-
   <div id="toast"></div>
 
   <script>
@@ -1684,6 +1865,54 @@
       const pad = (n) => String(n).padStart(2, "0");
       return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
     }
+
+    // ---------- Register Service Worker & PWA Install Prompt ----------
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    let deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      $("nativeInstallTriggerBtn").style.display = "flex";
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      $("nativeInstallTriggerBtn").style.display = "none";
+      showToast("Viora Play Studio Installed!");
+    });
+
+    $("installAppBtn").onclick = () => {
+      const triggerPrefix = `${window.location.origin}${window.location.pathname}?dl=`;
+      $("iosShortcutUrl").value = triggerPrefix;
+      $("installModal").classList.add("open");
+    };
+    $("closeInstallBtn").onclick = () => $("installModal").classList.remove("open");
+
+    $("nativeInstallTriggerBtn").onclick = async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === "accepted") {
+        $("installModal").classList.remove("open");
+      }
+      deferredInstallPrompt = null;
+    };
+
+    $("copyIosTriggerBtn").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText($("iosShortcutUrl").value);
+        showToast("iPhone Shortcut trigger URL copied!");
+      } catch {
+        $("iosShortcutUrl").select();
+        document.execCommand("copy");
+        showToast("Copied!");
+      }
+    };
 
     // ---------- Tabs ----------
     document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -1709,7 +1938,6 @@
     let activeTrackKey = "";
     let hideControlsTimer = null;
 
-    // Silent Backend Endpoint State (Stored privately for Owner or silently decoded for Guest)
     let activeBackendEndpoint = "";
     let isGuestAppMode = false;
 
@@ -1721,11 +1949,9 @@
 
     function applyVideoVisuals() {
       const bVal = (brightnessPct / 100).toFixed(2);
-      if (hdrEnabled) {
-        video.style.filter = `brightness(${bVal}) contrast(1.25) saturate(1.42)`;
-      } else {
-        video.style.filter = `brightness(${bVal})`;
-      }
+      video.style.filter = hdrEnabled
+        ? `brightness(${bVal}) contrast(1.25) saturate(1.42)`
+        : `brightness(${bVal})`;
       transformWrap.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
       $("brightnessSlider").value = String(brightnessPct);
       $("brightnessVal").textContent = `${brightnessPct}%`;
@@ -1733,10 +1959,26 @@
       $("zoomVal").textContent = `${zoomScale.toFixed(1)}x`;
     }
 
-    // ---------- YouTube Helper ----------
+    // ---------- URL & Platform Helpers ----------
+    function extractFirstUrl(text) {
+      if (!text) return "";
+      const match = text.match(/https?:\/\/[^\s"'<>]+/i);
+      return match ? match[0].trim() : "";
+    }
+
+    function detectPlatformName(url) {
+      const u = (url || "").toLowerCase();
+      if (u.includes("youtube.com") || u.includes("youtu.be")) return "YouTube";
+      if (u.includes("instagram.com")) return "Instagram";
+      if (u.includes("facebook.com") || u.includes("fb.watch")) return "Facebook";
+      if (u.includes("twitter.com") || u.includes("x.com")) return "X";
+      if (u.includes("tiktok.com")) return "TikTok";
+      return "Web Link";
+    }
+
     function extractYouTubeId(url) {
       const reg = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-      const m = url.match(reg);
+      const m = (url || "").match(reg);
       return m ? m[1] : null;
     }
 
@@ -1758,7 +2000,7 @@
       if (!video.src) $("emptyOverlay").classList.remove("hidden");
     };
 
-    // ---------- Encoding / Decoding Helpers for Clean App & Video Sharing ----------
+    // ---------- Payload Encoding / Sharing ----------
     function encodePayload(obj) {
       const json = JSON.stringify(obj);
       const bytes = new TextEncoder().encode(json);
@@ -1780,7 +2022,6 @@
       }
     }
 
-    // 1. Share Full App Link (Includes Player, Editor & Working Downloader while hiding Render address!)
     function openShareAppModal() {
       const baseUrl = window.location.origin + window.location.pathname;
       const endpoint = (activeBackendEndpoint || $("backendUrlInput").value.trim()).replace(/\/$/, "");
@@ -1790,7 +2031,7 @@
         inviteUrl = `${baseUrl}#s=${token}`;
       }
       $("shareModalTitle").textContent = "🔗 Share Viora Play Studio App";
-      $("shareModalDesc").innerHTML = "Anyone who opens this link gets the <b>full app (Player, Editor &amp; Downloader)</b> to watch videos and download MP3/MP4 files — while your server address stays <b>completely hidden</b>.";
+      $("shareModalDesc").innerHTML = "Friends who open this link get the <b>full app (Player, Editor &amp; Downloader)</b> and can install it on Android/iPhone with the Viora logo — while your server address stays <b>completely hidden</b>.";
       $("generatedShareUrl").value = inviteUrl;
       $("shareModal").classList.add("open");
     }
@@ -1798,29 +2039,23 @@
     $("shareAppHeaderBtn").onclick = openShareAppModal;
     $("shareAppDlBtn").onclick = openShareAppModal;
 
-    // 2. Share Single Video Link (Clean Distraction-Free Player for one video)
     function openShareVideoModal() {
       const activeUrl = currentMediaSourceUrl || $("playerUrlInput").value.trim();
-      if (!activeUrl) {
-        return openShareAppModal();
-      }
+      if (!activeUrl) return openShareAppModal();
       if (activeUrl.startsWith("blob:")) {
-        return showToast("Local phone files cannot be shared via URL — paste a YouTube or web video link");
+        return showToast("Local phone files cannot be shared via URL — paste a YouTube or web link");
       }
       const token = encodePayload({ u: activeUrl, t: currentMediaTitle || "Shared Video" });
       const baseUrl = window.location.origin + window.location.pathname;
       $("shareModalTitle").textContent = "🔗 Share Clean Video Link";
-      $("shareModalDesc").innerHTML = "Anyone who opens this link will see <b>only this video player</b> — all tabs and settings stay completely hidden.";
+      $("shareModalDesc").innerHTML = "Anyone who opens this link will see <b>only this video player</b> — all tabs and settings stay hidden.";
       $("generatedShareUrl").value = `${baseUrl}?v=${token}`;
       $("shareModal").classList.add("open");
     }
 
     $("shareVideoBtn").onclick = openShareVideoModal;
     $("ytShareBtn").onclick = openShareVideoModal;
-    $("shareInMoreBtn").onclick = () => {
-      closeMoreSheet();
-      openShareVideoModal();
-    };
+    $("shareInMoreBtn").onclick = () => { closeMoreSheet(); openShareVideoModal(); };
     $("closeShareBtn").onclick = () => $("shareModal").classList.remove("open");
 
     $("copyShareLinkBtn").onclick = async () => {
@@ -1838,9 +2073,7 @@
     $("nativeShareBtn").onclick = async () => {
       const link = $("generatedShareUrl").value;
       if (navigator.share) {
-        try {
-          await navigator.share({ title: "Viora Play Studio", url: link });
-        } catch (_) {}
+        try { await navigator.share({ title: "Viora Play Studio", url: link }); } catch (_) {}
       } else {
         $("copyShareLinkBtn").click();
       }
@@ -1944,10 +2177,20 @@
       if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
     });
 
-    const SAMPLE_MP4 = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
-    $("emptySampleBtn").onclick = (e) => {
+    // Hero Quick Paste & Download button
+    $("heroQuickDlBtn").onclick = async (e) => {
       e.stopPropagation();
-      addMediaItems([{ name: "Demo HD Video (MP4)", url: SAMPLE_MP4 }], true);
+      try {
+        const text = await navigator.clipboard.readText();
+        const url = extractFirstUrl(text);
+        if (url) {
+          openQuickDownloadPopup(url);
+          return;
+        }
+      } catch (_) {}
+      document.querySelector('[data-tab="downloaderTab"]').click();
+      $("dlUrlInput").focus();
+      showToast("Paste any YouTube, Instagram, or Facebook link");
     };
 
     $("pasteLinkBtn").onclick = async () => {
@@ -1992,12 +2235,8 @@
     function parseTimestamp(ts) {
       const clean = ts.trim().replace(",", ".");
       const parts = clean.split(":");
-      if (parts.length === 3) {
-        return parseFloat(parts[0]) * 3600 + parseFloat(parts[1]) * 60 + parseFloat(parts[2]);
-      }
-      if (parts.length === 2) {
-        return parseFloat(parts[0]) * 60 + parseFloat(parts[1]);
-      }
+      if (parts.length === 3) return parseFloat(parts[0]) * 3600 + parseFloat(parts[1]) * 60 + parseFloat(parts[2]);
+      if (parts.length === 2) return parseFloat(parts[0]) * 60 + parseFloat(parts[1]);
       return 0;
     }
 
@@ -2022,13 +2261,10 @@
       const buf = await file.arrayBuffer();
       const bytes = new Uint8Array(buf);
       let decoded = "";
-      if (bytes[0] === 0xFF && bytes[1] === 0xFE) {
-        decoded = new TextDecoder("utf-16le").decode(buf);
-      } else if (bytes[0] === 0xFE && bytes[1] === 0xFF) {
-        decoded = new TextDecoder("utf-16be").decode(buf);
-      } else {
-        decoded = new TextDecoder("utf-8").decode(buf);
-      }
+      if (bytes[0] === 0xFF && bytes[1] === 0xFE) decoded = new TextDecoder("utf-16le").decode(buf);
+      else if (bytes[0] === 0xFE && bytes[1] === 0xFF) decoded = new TextDecoder("utf-16be").decode(buf);
+      else decoded = new TextDecoder("utf-8").decode(buf);
+
       parsedCues = parseSubtitleText(decoded);
       subtitlesEnabled = true;
       subDelaySec = 0;
@@ -2040,15 +2276,10 @@
     }
 
     $("addSubBtn").onclick = () => $("subInput").click();
-    $("subInput").onchange = (e) => {
-      if (e.target.files[0]) loadSubtitleFile(e.target.files[0]);
-    };
+    $("subInput").onchange = (e) => { if (e.target.files[0]) loadSubtitleFile(e.target.files[0]); };
 
     function toggleSubtitles() {
-      if (!parsedCues.length) {
-        $("subInput").click();
-        return;
-      }
+      if (!parsedCues.length) { $("subInput").click(); return; }
       subtitlesEnabled = !subtitlesEnabled;
       $("toggleSubBtn").textContent = subtitlesEnabled ? "CC: ON" : "CC: Off";
       $("toggleSubBtn").classList.toggle("active", subtitlesEnabled);
@@ -2066,14 +2297,8 @@
       $("subSizeBtn").textContent = `Size: ${subSizes[subSizeIdx].label}`;
     };
 
-    $("subDelayMinusBtn").onclick = () => {
-      subDelaySec = +(subDelaySec - 0.5).toFixed(1);
-      showToast(`Subtitle Sync: ${subDelaySec}s`);
-    };
-    $("subDelayPlusBtn").onclick = () => {
-      subDelaySec = +(subDelaySec + 0.5).toFixed(1);
-      showToast(`Subtitle Sync: +${subDelaySec}s`);
-    };
+    $("subDelayMinusBtn").onclick = () => { subDelaySec = +(subDelaySec - 0.5).toFixed(1); showToast(`Subtitle Sync: ${subDelaySec}s`); };
+    $("subDelayPlusBtn").onclick = () => { subDelaySec = +(subDelaySec + 0.5).toFixed(1); showToast(`Subtitle Sync: +${subDelaySec}s`); };
 
     // ---------- Playback Controls ----------
     function togglePlay() {
@@ -2112,9 +2337,7 @@
         try {
           if (stageCard.requestFullscreen) await stageCard.requestFullscreen();
           else if (stageCard.webkitRequestFullscreen) stageCard.webkitRequestFullscreen();
-          if (screen.orientation && screen.orientation.lock) {
-            screen.orientation.lock("landscape").catch(() => {});
-          }
+          if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {});
         } catch (_) {}
       } else {
         try {
@@ -2128,21 +2351,13 @@
     $("ytFsBtn").onclick = toggleCompleteFullscreen;
 
     // ---------- In-Player "More" Sheet Controls ----------
-    function openMoreSheet() {
-      $("moreSheetBackdrop").classList.add("open");
-      clearTimeout(hideControlsTimer);
-    }
-    function closeMoreSheet() {
-      $("moreSheetBackdrop").classList.remove("open");
-      scheduleHideControls();
-    }
+    function openMoreSheet() { $("moreSheetBackdrop").classList.add("open"); clearTimeout(hideControlsTimer); }
+    function closeMoreSheet() { $("moreSheetBackdrop").classList.remove("open"); scheduleHideControls(); }
 
     $("openMoreBtn").onclick = openMoreSheet;
     $("moreBottomBtn").onclick = openMoreSheet;
     $("closeMoreBtn").onclick = closeMoreSheet;
-    $("moreSheetBackdrop").onclick = (e) => {
-      if (e.target === $("moreSheetBackdrop")) closeMoreSheet();
-    };
+    $("moreSheetBackdrop").onclick = (e) => { if (e.target === $("moreSheetBackdrop")) closeMoreSheet(); };
 
     document.querySelectorAll("#arChips .opt-chip").forEach((chip) => {
       chip.onclick = () => {
@@ -2157,11 +2372,7 @@
       };
     });
 
-    $("brightnessSlider").oninput = (e) => {
-      brightnessPct = parseInt(e.target.value, 10);
-      applyVideoVisuals();
-    };
-
+    $("brightnessSlider").oninput = (e) => { brightnessPct = parseInt(e.target.value, 10); applyVideoVisuals(); };
     $("hdrBtn").onclick = () => {
       hdrEnabled = !hdrEnabled;
       $("hdrBtn").textContent = hdrEnabled ? "✨ HDR: ON" : "✨ HDR: OFF";
@@ -2169,21 +2380,14 @@
       applyVideoVisuals();
       showToast(hdrEnabled ? "HDR Mode ON" : "HDR Mode OFF");
     };
-
     $("zoomSlider").oninput = (e) => {
       zoomScale = parseInt(e.target.value, 10) / 100;
       if (zoomScale <= 1.01) { panX = 0; panY = 0; }
       applyVideoVisuals();
     };
-
     $("resetViewBtn").onclick = () => {
-      brightnessPct = 100;
-      hdrEnabled = false;
-      zoomScale = 1.0;
-      panX = 0;
-      panY = 0;
-      $("hdrBtn").textContent = "✨ HDR: OFF";
-      $("hdrBtn").classList.remove("hdr-on");
+      brightnessPct = 100; hdrEnabled = false; zoomScale = 1.0; panX = 0; panY = 0;
+      $("hdrBtn").textContent = "✨ HDR: OFF"; $("hdrBtn").classList.remove("hdr-on");
       document.querySelectorAll("#arChips .opt-chip").forEach((c) => {
         c.classList.remove("active");
         if (c.dataset.ar) stageCard.classList.remove(c.dataset.ar);
@@ -2214,17 +2418,14 @@
       try {
         if (document.pictureInPictureElement) await document.exitPictureInPicture();
         else if (video.src) await video.requestPictureInPicture();
-      } catch {
-        showToast("PiP not supported on this browser");
-      }
+      } catch { showToast("PiP not supported on this browser"); }
     };
 
     $("shotBtn").onclick = () => {
       if (!video.videoWidth) return showToast("Play a local video first");
       try {
         const c = document.createElement("canvas");
-        c.width = video.videoWidth;
-        c.height = video.videoHeight;
+        c.width = video.videoWidth; c.height = video.videoHeight;
         const ctx = c.getContext("2d");
         ctx.filter = video.style.filter || "none";
         ctx.drawImage(video, 0, 0, c.width, c.height);
@@ -2233,9 +2434,7 @@
         a.href = c.toDataURL("image/png");
         a.click();
         showToast("Snapshot saved!");
-      } catch {
-        showToast("Snapshot blocked by external stream security");
-      }
+      } catch { showToast("Snapshot blocked by external stream security"); }
     };
 
     // ---------- Timeupdate, Seekbar & Subtitle Sync ----------
@@ -2245,11 +2444,8 @@
       $("timeDisplay").textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
       if (dur > 0) {
         $("seekFill").style.width = `${(cur / dur) * 100}%`;
-        if (activeTrackKey && Math.floor(cur) % 3 === 0) {
-          localStorage.setItem(activeTrackKey, String(cur));
-        }
+        if (activeTrackKey && Math.floor(cur) % 3 === 0) localStorage.setItem(activeTrackKey, String(cur));
       }
-
       if (subtitlesEnabled && parsedCues.length) {
         const t = cur - subDelaySec;
         const active = parsedCues.find((c) => t >= c.start && t <= c.end);
@@ -2270,17 +2466,12 @@
     });
 
     video.addEventListener("ended", () => {
-      if (loopMode === 2) {
-        video.currentTime = 0;
-        video.play();
-      } else if (playlist.length > 1) {
+      if (loopMode === 2) { video.currentTime = 0; video.play(); }
+      else if (playlist.length > 1) {
         if (shuffleOn) playIndex(Math.floor(Math.random() * playlist.length));
         else if (currentIndex + 1 < playlist.length) playIndex(currentIndex + 1);
         else if (loopMode === 1) playIndex(0);
-      } else if (loopMode === 1) {
-        video.currentTime = 0;
-        video.play();
-      }
+      } else if (loopMode === 1) { video.currentTime = 0; video.play(); }
     });
 
     const seekWrap = $("seekWrap");
@@ -2302,16 +2493,8 @@
 
     // ---------- Touch/Click Gestures ----------
     const gestureZone = $("gestureZone");
-    let lastTapTime = 0;
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchMoved = false;
-    let startVal = 0;
-    let swipeMode = null;
-    let pinchStartDist = 0;
-    let pinchStartZoom = 1;
-    let panStartX = 0;
-    let panStartY = 0;
+    let lastTapTime = 0, touchStartX = 0, touchStartY = 0, touchMoved = false;
+    let startVal = 0, swipeMode = null, pinchStartDist = 0, pinchStartZoom = 1, panStartX = 0, panStartY = 0;
 
     function scheduleHideControls() {
       clearTimeout(hideControlsTimer);
@@ -2341,17 +2524,10 @@
       const now = Date.now();
       const rect = gestureZone.getBoundingClientRect();
       const xRatio = (clientX - rect.left) / rect.width;
-
       if (now - lastTapTime < 280) {
-        if (xRatio < 0.36) {
-          video.currentTime = Math.max(0, video.currentTime - 10);
-          showHud("⏪ -10s");
-        } else if (xRatio > 0.64) {
-          video.currentTime = Math.min(video.duration || 0, video.currentTime + 10);
-          showHud("⏩ +10s");
-        } else {
-          togglePlay();
-        }
+        if (xRatio < 0.36) { video.currentTime = Math.max(0, video.currentTime - 10); showHud("⏪ -10s"); }
+        else if (xRatio > 0.64) { video.currentTime = Math.min(video.duration || 0, video.currentTime + 10); showHud("⏩ +10s"); }
+        else { togglePlay(); }
         lastTapTime = 0;
       } else {
         lastTapTime = now;
@@ -2359,14 +2535,8 @@
       }
     }
 
-    gestureZone.addEventListener("click", (e) => {
-      if (e.pointerType === "touch") return;
-      handleZoneTap(e.clientX);
-    });
-
-    function getTouchDist(t1, t2) {
-      return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
-    }
+    gestureZone.addEventListener("click", (e) => { if (e.pointerType !== "touch") handleZoneTap(e.clientX); });
+    function getTouchDist(t1, t2) { return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY); }
 
     gestureZone.addEventListener("touchstart", (e) => {
       if (isLocked) return;
@@ -2380,13 +2550,9 @@
       if (e.touches.length === 1) {
         const t = e.touches[0];
         const rect = gestureZone.getBoundingClientRect();
-        touchStartX = t.clientX;
-        touchStartY = t.clientY;
-        if (zoomScale > 1.05) {
-          swipeMode = "pan";
-          panStartX = panX;
-          panStartY = panY;
-        } else {
+        touchStartX = t.clientX; touchStartY = t.clientY;
+        if (zoomScale > 1.05) { swipeMode = "pan"; panStartX = panX; panStartY = panY; }
+        else {
           swipeMode = (t.clientX - rect.left) < rect.width / 2 ? "brightness" : "volume";
           startVal = swipeMode === "brightness" ? brightnessPct : video.volume;
         }
@@ -2409,13 +2575,7 @@
       const dy = touchStartY - e.touches[0].clientY;
       if (Math.abs(dx) > 10 || Math.abs(dy) > 10) touchMoved = true;
 
-      if (swipeMode === "pan" && touchMoved) {
-        panX = panStartX + dx;
-        panY = panStartY - dy;
-        applyVideoVisuals();
-        return;
-      }
-
+      if (swipeMode === "pan" && touchMoved) { panX = panStartX + dx; panY = panStartY - dy; applyVideoVisuals(); return; }
       if (Math.abs(dy) < 14) return;
       if (swipeMode === "brightness") {
         brightnessPct = Math.round(Math.max(30, Math.min(200, startVal + (dy / 220) * 140)));
@@ -2436,25 +2596,17 @@
     });
 
     $("lockBtn").onclick = () => {
-      isLocked = true;
-      stageCard.classList.add("controls-hidden");
-      $("unlockBtn").classList.add("visible");
+      isLocked = true; stageCard.classList.add("controls-hidden"); $("unlockBtn").classList.add("visible");
       showToast("Screen Locked");
     };
     $("unlockBtn").onclick = () => {
-      isLocked = false;
-      $("unlockBtn").classList.remove("visible");
-      stageCard.classList.remove("controls-hidden");
-      scheduleHideControls();
-      showToast("Screen Unlocked");
+      isLocked = false; $("unlockBtn").classList.remove("visible"); stageCard.classList.remove("controls-hidden");
+      scheduleHideControls(); showToast("Screen Unlocked");
     };
 
     // ---------- TAB 2: EDITOR ----------
     const edVideo = $("editorVideo");
-    let edRotate = 0;
-    let edFlipH = 1;
-    let edFlipV = 1;
-    let edSpeed = 1;
+    let edRotate = 0, edFlipH = 1, edFlipV = 1, edSpeed = 1;
 
     function updateEditorTransform() {
       edVideo.style.transform = `rotate(${edRotate}deg) scale(${edFlipH}, ${edFlipV})`;
@@ -2475,40 +2627,23 @@
 
     $("sendToEditorBtn").onclick = () => {
       if (!video.src) return showToast("Load a local/MP4 video in Player first");
-      closeMoreSheet();
-      loadIntoEditor(video.src);
+      closeMoreSheet(); loadIntoEditor(video.src);
       document.querySelector('[data-tab="editorTab"]').click();
       showToast("Video opened in Editor");
     };
 
     $("editorUploadBtn").onclick = () => $("editorFileInput").click();
-    $("editorFileInput").onchange = (e) => {
-      if (e.target.files[0]) loadIntoEditor(URL.createObjectURL(e.target.files[0]));
-    };
-
+    $("editorFileInput").onchange = (e) => { if (e.target.files[0]) loadIntoEditor(URL.createObjectURL(e.target.files[0])); };
     $("trimStartRange").oninput = () => { $("trimStartLabel").textContent = formatTime(parseFloat($("trimStartRange").value)); };
     $("trimEndRange").oninput = () => { $("trimEndLabel").textContent = formatTime(parseFloat($("trimEndRange").value)); };
-    $("setStartBtn").onclick = () => {
-      $("trimStartRange").value = String(edVideo.currentTime || 0);
-      $("trimStartLabel").textContent = formatTime(edVideo.currentTime || 0);
-    };
-    $("setEndBtn").onclick = () => {
-      $("trimEndRange").value = String(edVideo.currentTime || 0);
-      $("trimEndLabel").textContent = formatTime(edVideo.currentTime || 0);
-    };
+    $("setStartBtn").onclick = () => { $("trimStartRange").value = String(edVideo.currentTime || 0); $("trimStartLabel").textContent = formatTime(edVideo.currentTime || 0); };
+    $("setEndBtn").onclick = () => { $("trimEndRange").value = String(edVideo.currentTime || 0); $("trimEndLabel").textContent = formatTime(edVideo.currentTime || 0); };
 
     $("previewTrimBtn").onclick = () => {
       if (!edVideo.src) return showToast("Upload a video in Editor first");
-      const s = parseFloat($("trimStartRange").value);
-      const e = parseFloat($("trimEndRange").value);
-      edVideo.currentTime = s;
-      edVideo.play();
-      const check = () => {
-        if (edVideo.currentTime >= e) {
-          edVideo.pause();
-          edVideo.removeEventListener("timeupdate", check);
-        }
-      };
+      const s = parseFloat($("trimStartRange").value), e = parseFloat($("trimEndRange").value);
+      edVideo.currentTime = s; edVideo.play();
+      const check = () => { if (edVideo.currentTime >= e) { edVideo.pause(); edVideo.removeEventListener("timeupdate", check); } };
       edVideo.addEventListener("timeupdate", check);
     };
 
@@ -2518,8 +2653,7 @@
     $("edSpeedBtn").onclick = () => {
       const speeds = [0.5, 1, 1.5, 2];
       edSpeed = speeds[(speeds.indexOf(edSpeed) + 1) % speeds.length];
-      edVideo.playbackRate = edSpeed;
-      $("edSpeedBtn").textContent = `⚡ Speed: ${edSpeed}x`;
+      edVideo.playbackRate = edSpeed; $("edSpeedBtn").textContent = `⚡ Speed: ${edSpeed}x`;
       updateEditorTransform();
     };
     $("edFilterSelect").onchange = (e) => { edVideo.style.filter = e.target.value; };
@@ -2537,71 +2671,47 @@
       ctx.scale(edFlipH, edFlipV);
       ctx.drawImage(edVideo, -edVideo.videoWidth / 2, -edVideo.videoHeight / 2);
       const a = document.createElement("a");
-      a.download = `viora-frame-${Date.now()}.png`;
-      a.href = c.toDataURL("image/png");
-      a.click();
+      a.download = `viora-frame-${Date.now()}.png`; a.href = c.toDataURL("image/png"); a.click();
     };
 
     $("exportVideoBtn").onclick = async () => {
       if (!edVideo.videoWidth) return showToast("Upload a video in Editor first");
-      const start = parseFloat($("trimStartRange").value);
-      const end = parseFloat($("trimEndRange").value);
+      const start = parseFloat($("trimStartRange").value), end = parseFloat($("trimEndRange").value);
       if (end <= start) return showToast("Trim End must be greater than Start");
-
-      const status = $("exportStatus");
-      status.textContent = "Rendering trimmed video... Please wait.";
-
+      const status = $("exportStatus"); status.textContent = "Rendering trimmed video... Please wait.";
       const c = document.createElement("canvas");
       const swap = edRotate === 90 || edRotate === 270;
       c.width = swap ? edVideo.videoHeight : edVideo.videoWidth;
       c.height = swap ? edVideo.videoWidth : edVideo.videoHeight;
       const ctx = c.getContext("2d");
-
       const stream = c.captureStream(30);
       try {
         const vStream = edVideo.captureStream ? edVideo.captureStream() : edVideo.mozCaptureStream?.();
         if (vStream && vStream.getAudioTracks().length) stream.addTrack(vStream.getAudioTracks()[0]);
       } catch (_) {}
-
       const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
       const chunks = [];
       recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
       recorder.onstop = () => {
         const blob = new Blob(chunks, { type: "video/webm" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = `viora-edited-${Date.now()}.webm`;
-        a.click();
-        status.textContent = "Export complete!";
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+        a.download = `viora-edited-${Date.now()}.webm`; a.click(); status.textContent = "Export complete!";
       };
-
-      edVideo.currentTime = start;
-      await edVideo.play();
-      recorder.start();
-
+      edVideo.currentTime = start; await edVideo.play(); recorder.start();
       function drawLoop() {
-        if (edVideo.paused || edVideo.currentTime >= end) {
-          edVideo.pause();
-          recorder.stop();
-          return;
-        }
+        if (edVideo.paused || edVideo.currentTime >= end) { edVideo.pause(); recorder.stop(); return; }
         ctx.clearRect(0, 0, c.width, c.height);
-        ctx.save();
-        ctx.filter = $("edFilterSelect").value;
-        ctx.translate(c.width / 2, c.height / 2);
-        ctx.rotate((edRotate * Math.PI) / 180);
-        ctx.scale(edFlipH, edFlipV);
+        ctx.save(); ctx.filter = $("edFilterSelect").value;
+        ctx.translate(c.width / 2, c.height / 2); ctx.rotate((edRotate * Math.PI) / 180); ctx.scale(edFlipH, edFlipV);
         ctx.drawImage(edVideo, -edVideo.videoWidth / 2, -edVideo.videoHeight / 2);
-        ctx.restore();
-        requestAnimationFrame(drawLoop);
+        ctx.restore(); requestAnimationFrame(drawLoop);
       }
       drawLoop();
     };
 
     $("exportAudioBtn").onclick = async () => {
       if (!edVideo.src) return showToast("Upload a video in Editor first");
-      const start = parseFloat($("trimStartRange").value);
-      const end = parseFloat($("trimEndRange").value);
+      const start = parseFloat($("trimStartRange").value), end = parseFloat($("trimEndRange").value);
       try {
         const vStream = edVideo.captureStream ? edVideo.captureStream() : edVideo.mozCaptureStream();
         const audioTracks = vStream.getAudioTracks();
@@ -2611,27 +2721,16 @@
         rec.ondataavailable = (e) => chunks.push(e.data);
         rec.onstop = () => {
           const blob = new Blob(chunks, { type: "audio/webm" });
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = `viora-audio-${Date.now()}.webm`;
-          a.click();
-          $("exportStatus").textContent = "Audio extracted!";
+          const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+          a.download = `viora-audio-${Date.now()}.webm`; a.click(); $("exportStatus").textContent = "Audio extracted!";
         };
         $("exportStatus").textContent = "Extracting audio...";
-        edVideo.currentTime = start;
-        await edVideo.play();
-        rec.start();
+        edVideo.currentTime = start; await edVideo.play(); rec.start();
         const stopper = () => {
-          if (edVideo.currentTime >= end || edVideo.paused) {
-            edVideo.pause();
-            rec.stop();
-            edVideo.removeEventListener("timeupdate", stopper);
-          }
+          if (edVideo.currentTime >= end || edVideo.paused) { edVideo.pause(); rec.stop(); edVideo.removeEventListener("timeupdate", stopper); }
         };
         edVideo.addEventListener("timeupdate", stopper);
-      } catch {
-        showToast("Use a local video file for audio extraction");
-      }
+      } catch { showToast("Use a local video file for audio extraction"); }
     };
 
     // ==================== TAB 3: OFFLINE DOWNLOADER ====================
@@ -2639,12 +2738,12 @@
       {
         label: "Ultra HD & Full HD Video (MP4)",
         items: [
-          { id: "mp4-2160", title: "4K Ultra HD", meta: "2160p MP4 + AAC", badge: "4K UHD", badgeClass: "uhd", ext: "mp4" },
+          { id: "mp4-2160", title: "4K Ultra HD", meta: "2160p MP4 + AAC", badge: "4K", badgeClass: "uhd", ext: "mp4" },
           { id: "mp4-1440", title: "2K QHD", meta: "1440p MP4 + AAC", badge: "2K", badgeClass: "uhd", ext: "mp4" },
           { id: "mp4-1080", title: "1080p Full HD", meta: "1080p MP4 + AAC", badge: "FHD", badgeClass: "", ext: "mp4" },
-          { id: "mp4-720",  title: "720p HD", meta: "720p MP4 Standard", badge: "HD", badgeClass: "", ext: "mp4" },
-          { id: "mp4-480",  title: "480p SD", meta: "480p Data Saver", badge: "SD", badgeClass: "", ext: "mp4" },
-          { id: "mp4-360",  title: "360p Lite", meta: "360p Fast Mobile", badge: "LITE", badgeClass: "", ext: "mp4" }
+          { id: "mp4-720",  title: "720p HD", meta: "720p Standard", badge: "HD", badgeClass: "", ext: "mp4" },
+          { id: "mp4-480",  title: "480p SD", meta: "Data Saver", badge: "SD", badgeClass: "", ext: "mp4" },
+          { id: "mp4-360",  title: "360p Lite", meta: "Fast Mobile", badge: "LITE", badgeClass: "", ext: "mp4" }
         ]
       }
     ];
@@ -2653,19 +2752,19 @@
       {
         label: "MP3 Bitrate Formats",
         items: [
-          { id: "mp3-320", title: "MP3 — 320 kbps", meta: "Studio Master MP3", badge: "MP3", badgeClass: "uhd", ext: "mp3" },
-          { id: "mp3-256", title: "MP3 — 256 kbps", meta: "High Fidelity MP3", badge: "MP3", badgeClass: "", ext: "mp3" },
-          { id: "mp3-192", title: "MP3 — 192 kbps", meta: "Balanced Quality MP3", badge: "MP3", badgeClass: "", ext: "mp3" },
-          { id: "mp3-128", title: "MP3 — 128 kbps", meta: "Compact Mobile MP3", badge: "MP3", badgeClass: "", ext: "mp3" }
+          { id: "mp3-320", title: "MP3 320 kbps", meta: "Studio Master", badge: "MP3", badgeClass: "uhd", ext: "mp3" },
+          { id: "mp3-256", title: "MP3 256 kbps", meta: "High Fidelity", badge: "MP3", badgeClass: "", ext: "mp3" },
+          { id: "mp3-192", title: "MP3 192 kbps", meta: "Balanced Audio", badge: "MP3", badgeClass: "", ext: "mp3" },
+          { id: "mp3-128", title: "MP3 128 kbps", meta: "Compact Mobile", badge: "MP3", badgeClass: "", ext: "mp3" }
         ]
       },
       {
-        label: "Other Audio Formats (AAC / Lossless / Opus)",
+        label: "Other Audio Formats",
         items: [
-          { id: "m4a-256",       title: "M4A / AAC Audio", meta: "256kbps Native Apple/Android", badge: "M4A", badgeClass: "", ext: "m4a" },
-          { id: "wav-lossless",  title: "WAV Lossless", meta: "Uncompressed PCM Audio", badge: "WAV", badgeClass: "uhd", ext: "wav" },
-          { id: "flac-lossless", title: "FLAC Lossless", meta: "Hi-Res Lossless Audio", badge: "FLAC", badgeClass: "uhd", ext: "flac" },
-          { id: "ogg-opus",      title: "OGG / Opus", meta: "192kbps High-Clarity Audio", badge: "OGG", badgeClass: "", ext: "ogg" }
+          { id: "m4a-256",       title: "M4A / AAC", meta: "256kbps Native", badge: "M4A", badgeClass: "", ext: "m4a" },
+          { id: "wav-lossless",  title: "WAV Lossless", meta: "Uncompressed", badge: "WAV", badgeClass: "uhd", ext: "wav" },
+          { id: "flac-lossless", title: "FLAC Hi-Res", meta: "Lossless Audio", badge: "FLAC", badgeClass: "uhd", ext: "flac" },
+          { id: "ogg-opus",      title: "OGG / Opus", meta: "192kbps Clear", badge: "OGG", badgeClass: "", ext: "ogg" }
         ]
       }
     ];
@@ -2695,14 +2794,13 @@
           const card = document.createElement("div");
           card.className = "q-card" + (item.id === selectedFormatObj.id ? " selected" : "");
           card.innerHTML = `
-            <span class="q-badge ${item.badgeClass}">${item.badge}</span>
-            <div class="q-title">${item.title}</div>
+            <div class="q-head">
+              <div class="q-title">${item.title}</div>
+              <span class="q-badge ${item.badgeClass}">${item.badge}</span>
+            </div>
             <div class="q-meta">${item.meta}</div>
           `;
-          card.onclick = () => {
-            selectedFormatObj = item;
-            renderFormatCards(false);
-          };
+          card.onclick = () => { selectedFormatObj = item; renderFormatCards(false); };
           grid.appendChild(card);
         });
 
@@ -2714,18 +2812,14 @@
 
     $("modeVideoBtn").onclick = () => {
       activeMediaMode = "video";
-      $("modeVideoBtn").classList.add("active");
-      $("modeAudioBtn").classList.remove("active");
-      $("dlStatusCard").classList.remove("show");
-      renderFormatCards(true);
+      $("modeVideoBtn").classList.add("active"); $("modeAudioBtn").classList.remove("active");
+      $("dlStatusCard").classList.remove("show"); renderFormatCards(true);
     };
 
     $("modeAudioBtn").onclick = () => {
       activeMediaMode = "audio";
-      $("modeAudioBtn").classList.add("active");
-      $("modeVideoBtn").classList.remove("active");
-      $("dlStatusCard").classList.remove("show");
-      renderFormatCards(true);
+      $("modeAudioBtn").classList.add("active"); $("modeVideoBtn").classList.remove("active");
+      $("dlStatusCard").classList.remove("show"); renderFormatCards(true);
     };
 
     async function inspectLinkAndReset() {
@@ -2740,7 +2834,7 @@
         $("mediaPreviewStrip").classList.add("show");
         $("mediaPreviewThumb").src = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
         $("mediaPreviewTitle").textContent = `YouTube Video (${ytId})`;
-        $("mediaPreviewSub").textContent = `Options reset — Ready for ${selectedFormatObj.title}`;
+        $("mediaPreviewSub").textContent = `Ready for ${selectedFormatObj.title}`;
         try {
           const res = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(rawUrl)}&format=json`);
           if (res.ok) {
@@ -2751,29 +2845,21 @@
       } else {
         $("mediaPreviewStrip").classList.remove("show");
       }
-
-      showToast(`Reset — Ready for ${selectedFormatObj.title}`);
+      showToast(`Ready for ${selectedFormatObj.title}`);
     }
 
     $("getLinkResetBtn").onclick = inspectLinkAndReset;
     renderFormatCards(true);
 
     $("dlUrlInput").oninput = () => {
-      const u = $("dlUrlInput").value.toLowerCase();
-      let p = "Direct";
-      if (u.includes("youtube.com") || u.includes("youtu.be")) p = "YouTube";
-      else if (u.includes("instagram.com")) p = "Instagram";
-      else if (u.includes("facebook.com") || u.includes("fb.watch")) p = "Facebook";
-      else if (u.includes("twitter.com") || u.includes("x.com")) p = "X";
-      else if (u.includes("tiktok.com")) p = "TikTok";
-      $("detectedPlatform").textContent = p;
+      $("detectedPlatform").textContent = detectPlatformName($("dlUrlInput").value);
     };
 
     $("dlPasteBtn").onclick = async () => {
       try {
         const text = await navigator.clipboard.readText();
         if (text) {
-          $("dlUrlInput").value = text.trim();
+          $("dlUrlInput").value = extractFirstUrl(text) || text.trim();
           $("dlUrlInput").dispatchEvent(new Event("input"));
           inspectLinkAndReset();
         }
@@ -2783,7 +2869,184 @@
       }
     };
 
-    // ---------- Private Owner Server Setup vs Silent Guest Mode ----------
+    // ---------- Shared File Download Core (Used by BOTH Quick Popup & Full Downloader Tab) ----------
+    function triggerBlobSave(blob, filename) {
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+    }
+
+    async function runOfflineDownload(rawUrl, fmtId, fmtExt, fmtTitle, ui) {
+      const isDirect = /\.(mp4|webm|mp3|m4a|wav|flac|ogg|mov)(\?|$)/i.test(rawUrl);
+      let endpointUrl = rawUrl;
+      let fallbackName = `viora-${fmtId}.${fmtExt}`;
+
+      if (isDirect) {
+        fallbackName = rawUrl.split("/").pop().split("?")[0] || fallbackName;
+      } else {
+        const apiBase = (activeBackendEndpoint || (!isGuestAppMode ? $("backendUrlInput").value.trim() : "")).replace(/\/$/, "");
+        if (!apiBase) {
+          if (!isGuestAppMode) {
+            $("quickDlModal").classList.remove("open");
+            document.querySelector('[data-tab="downloaderTab"]').click();
+            $("privateServerBox").classList.add("unlocked");
+            $("backendUrlInput").focus();
+          }
+          ui.card.classList.add("show");
+          ui.title.style.color = "var(--warning)";
+          ui.title.textContent = "Server Not Connected";
+          ui.pct.textContent = "";
+          ui.fill.style.width = "0%";
+          ui.msg.textContent = isGuestAppMode
+            ? "Please ask the app owner for an updated Share App link."
+            : "Paste your private Render server URL in the settings box once to enable YouTube/Instagram/Facebook downloads.";
+          return;
+        }
+        if (!isGuestAppMode) localStorage.setItem("viora_backend_url", apiBase);
+        endpointUrl = `${apiBase}/api/download?url=${encodeURIComponent(rawUrl)}&format=${encodeURIComponent(fmtId)}`;
+      }
+
+      ui.card.classList.add("show");
+      if (ui.disableBtn) ui.disableBtn.disabled = true;
+      ui.title.style.color = "var(--cyan-light)";
+      ui.title.textContent = `Downloading ${fmtTitle}...`;
+      ui.pct.textContent = "Working...";
+      ui.fill.style.width = "25%";
+      ui.msg.textContent = "Saving offline file to your device (keep this screen open)...";
+
+      try {
+        const response = await fetch(endpointUrl);
+        if (!response.ok) {
+          let errDetail = `Download failed (${response.status})`;
+          try {
+            const j = await response.json();
+            if (j.detail) errDetail = j.detail;
+          } catch (_) {}
+          throw new Error(errDetail);
+        }
+
+        let filename = fallbackName;
+        const disp = response.headers.get("Content-Disposition");
+        if (disp) {
+          const matchUtf = disp.match(/filename\*=UTF-8''([^;]+)/i);
+          const matchPlain = disp.match(/filename="?([^";]+)"?/i);
+          if (matchUtf) filename = decodeURIComponent(matchUtf[1]);
+          else if (matchPlain) filename = matchPlain[1];
+        }
+
+        const total = parseInt(response.headers.get("Content-Length") || "0", 10);
+        if (response.body && total > 0) {
+          const reader = response.body.getReader();
+          const chunks = [];
+          let received = 0;
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            chunks.push(value);
+            received += value.length;
+            const p = Math.min(99, Math.round((received / total) * 100));
+            ui.pct.textContent = `${p}%`;
+            ui.fill.style.width = `${p}%`;
+          }
+          triggerBlobSave(new Blob(chunks), filename);
+        } else {
+          ui.fill.style.width = "85%";
+          triggerBlobSave(await response.blob(), filename);
+        }
+
+        ui.fill.style.width = "100%";
+        ui.pct.textContent = "100%";
+        ui.title.style.color = "var(--success)";
+        ui.title.textContent = `Saved: ${filename}`;
+        ui.msg.textContent = "Saved to your Downloads folder! Open Player → Files to play offline anytime.";
+        showToast("Saved offline to device!");
+      } catch (err) {
+        ui.fill.style.width = "0%";
+        ui.pct.textContent = "Failed";
+        ui.title.style.color = "var(--danger)";
+        ui.title.textContent = "Download Could Not Complete";
+        ui.msg.textContent = err.message || "Unable to download right now.";
+      } finally {
+        if (ui.disableBtn) ui.disableBtn.disabled = false;
+      }
+    }
+
+    $("startDownloadBtn").onclick = () => {
+      const rawUrl = $("dlUrlInput").value.trim();
+      if (!rawUrl) return showToast("Paste a video or song link first");
+      runOfflineDownload(rawUrl, selectedFormatObj.id, selectedFormatObj.ext, selectedFormatObj.title, {
+        card: $("dlStatusCard"),
+        title: $("dlStatusTitle"),
+        pct: $("dlStatusPct"),
+        fill: $("dlProgressFill"),
+        msg: $("dlStatusMsg"),
+        disableBtn: $("startDownloadBtn")
+      });
+    };
+
+    // ==================== QUICK 1-CLICK SHARE DOWNLOAD POPUP LOGIC ====================
+    let quickSharedUrl = "";
+
+    async function openQuickDownloadPopup(url, titleHint = "") {
+      quickSharedUrl = url;
+      $("qdlPlatform").textContent = detectPlatformName(url);
+      $("qdlUrlText").textContent = url;
+      $("qdlTitle").textContent = titleHint || `${detectPlatformName(url)} Media Ready`;
+      $("qdlThumb").src = "./icon-192.png";
+      $("qdlStatusCard").classList.remove("show");
+      $("quickDlModal").classList.add("open");
+
+      const ytId = extractYouTubeId(url);
+      if (ytId) {
+        $("qdlThumb").src = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+        try {
+          const res = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.title) $("qdlTitle").textContent = data.title;
+          }
+        } catch (_) {}
+      }
+    }
+
+    $("closeQuickDlBtn").onclick = () => $("quickDlModal").classList.remove("open");
+
+    document.querySelectorAll(".quick-dl-btn[data-qfmt]").forEach((btn) => {
+      btn.onclick = () => {
+        if (!quickSharedUrl) return;
+        runOfflineDownload(quickSharedUrl, btn.dataset.qfmt, btn.dataset.qext, btn.dataset.qname, {
+          card: $("qdlStatusCard"),
+          title: $("qdlStatusTitle"),
+          pct: $("qdlStatusPct"),
+          fill: $("qdlProgressFill"),
+          msg: $("qdlStatusMsg"),
+          disableBtn: btn
+        });
+      };
+    });
+
+    $("qdlPlayBtn").onclick = () => {
+      if (!quickSharedUrl) return;
+      $("quickDlModal").classList.remove("open");
+      document.querySelector('[data-tab="playerTab"]').click();
+      addMediaItems([{ name: $("qdlTitle").textContent || "Shared Video", url: quickSharedUrl }], true);
+    };
+
+    $("qdlMoreFormatsBtn").onclick = () => {
+      if (!quickSharedUrl) return;
+      $("quickDlModal").classList.remove("open");
+      document.querySelector('[data-tab="downloaderTab"]').click();
+      $("dlUrlInput").value = quickSharedUrl;
+      $("dlUrlInput").dispatchEvent(new Event("input"));
+      inspectLinkAndReset();
+    };
+
+    // ---------- Private Owner Server Setup vs Persistent Silent Guest Mode ----------
     function initializeAppSession() {
       const hash = window.location.hash || "";
       const hashMatch = hash.match(/[#&]s=([^&]+)/);
@@ -2794,41 +3057,48 @@
           document.body.classList.add("guest-app-mode");
           if (decoded.a) {
             activeBackendEndpoint = decoded.a.replace(/\/$/, "");
-            try { sessionStorage.setItem("viora_guest_ep", activeBackendEndpoint); } catch (_) {}
+            try {
+              localStorage.setItem("viora_guest_ep_persist", activeBackendEndpoint);
+              localStorage.setItem("viora_is_guest", "1");
+            } catch (_) {}
           }
-          // Clean the URL hash from address bar so even the token isn't lingering visibly
           try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (_) {}
         }
       }
 
-      if (isGuestAppMode) {
-        $("backendUrlInput").value = "";
+      if (!isGuestAppMode) {
+        try {
+          const persistedGuestFlag = localStorage.getItem("viora_is_guest");
+          const persistedGuestEp = localStorage.getItem("viora_guest_ep_persist");
+          const ownerUrl = (localStorage.getItem("viora_backend_url") || "").replace(/\/$/, "");
+          if (ownerUrl) {
+            activeBackendEndpoint = ownerUrl;
+            $("backendUrlInput").value = ownerUrl;
+            $("apiConnBadge").textContent = "Saved";
+            $("apiConnBadge").style.color = "var(--cyan-light)";
+          } else if (persistedGuestFlag === "1" && persistedGuestEp) {
+            isGuestAppMode = true;
+            document.body.classList.add("guest-app-mode");
+            activeBackendEndpoint = persistedGuestEp;
+            $("backendUrlInput").value = "";
+          }
+        } catch (_) {}
+      }
+
+      // Inspect incoming URL parameters (Single-video Share ?v=, Android Share Target, or iPhone Shortcut ?dl=)
+      const params = new URLSearchParams(window.location.search);
+
+      // 1. Android Web Share Target (?share_url=, ?share_text=, ?share_title=) or iPhone Shortcut (?dl=)
+      const incomingShared = params.get("dl") || params.get("share_url") || params.get("share_text") || "";
+      const extractedSharedUrl = extractFirstUrl(incomingShared) || (incomingShared.startsWith("http") ? incomingShared.trim() : "");
+      if (extractedSharedUrl) {
+        const titleHint = params.get("share_title") || "";
+        try { history.replaceState(null, "", window.location.pathname); } catch (_) {}
+        openQuickDownloadPopup(extractedSharedUrl, titleHint);
         return;
       }
 
-      // Check if previously opened in guest session
-      try {
-        const guestEp = sessionStorage.getItem("viora_guest_ep");
-        if (guestEp) {
-          isGuestAppMode = true;
-          document.body.classList.add("guest-app-mode");
-          activeBackendEndpoint = guestEp;
-          $("backendUrlInput").value = "";
-          return;
-        }
-      } catch (_) {}
-
-      // Owner mode: load saved private server from owner's browser
-      const savedOwnerUrl = (localStorage.getItem("viora_backend_url") || "").replace(/\/$/, "");
-      if (savedOwnerUrl) {
-        activeBackendEndpoint = savedOwnerUrl;
-        $("backendUrlInput").value = savedOwnerUrl;
-        $("apiConnBadge").textContent = "Saved";
-        $("apiConnBadge").style.color = "var(--cyan-light)";
-      }
-
-      // Check single-video clean share link (?v=...)
-      const params = new URLSearchParams(window.location.search);
+      // 2. Single-Video Clean Share Link (?v=...)
       const vidToken = params.get("v");
       if (vidToken) {
         const payload = decodePayload(vidToken);
@@ -2870,6 +3140,7 @@
       const base = $("backendUrlInput").value.trim().replace(/\/$/, "");
       activeBackendEndpoint = base;
       localStorage.setItem("viora_backend_url", base);
+      localStorage.removeItem("viora_is_guest");
       if (!base) {
         $("apiConnBadge").textContent = "Not Connected";
         $("apiConnBadge").style.color = "var(--warning)";
@@ -2881,7 +3152,7 @@
         if (res.ok) {
           $("apiConnBadge").textContent = "Connected ✓";
           $("apiConnBadge").style.color = "var(--success)";
-          showToast("Private Server Connected! Now tap 🔗 Share App to share.");
+          showToast("Private Server Connected!");
         } else {
           throw new Error();
         }
@@ -2892,128 +3163,7 @@
       }
     };
 
-    function triggerBlobSave(blob, filename) {
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = blobUrl;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-    }
-
-    async function fetchAndSaveOffline(endpointUrl, fallbackFilename) {
-      const card = $("dlStatusCard");
-      const title = $("dlStatusTitle");
-      const pct = $("dlStatusPct");
-      const fill = $("dlProgressFill");
-      const msg = $("dlStatusMsg");
-      const btn = $("startDownloadBtn");
-
-      card.classList.add("show");
-      btn.disabled = true;
-      title.style.color = "var(--cyan-light)";
-      title.textContent = `Downloading ${selectedFormatObj.title} offline...`;
-      pct.textContent = "Working...";
-      fill.style.width = "25%";
-      msg.textContent = "Saving offline file directly to your device (do not close this tab)...";
-
-      try {
-        const response = await fetch(endpointUrl);
-        if (!response.ok) {
-          let errDetail = `Download failed (${response.status})`;
-          try {
-            const j = await response.json();
-            if (j.detail) errDetail = j.detail;
-          } catch (_) {}
-          throw new Error(errDetail);
-        }
-
-        let filename = fallbackFilename;
-        const disp = response.headers.get("Content-Disposition");
-        if (disp) {
-          const matchUtf = disp.match(/filename\*=UTF-8''([^;]+)/i);
-          const matchPlain = disp.match(/filename="?([^";]+)"?/i);
-          if (matchUtf) filename = decodeURIComponent(matchUtf[1]);
-          else if (matchPlain) filename = matchPlain[1];
-        }
-
-        const total = parseInt(response.headers.get("Content-Length") || "0", 10);
-        if (response.body && total > 0) {
-          const reader = response.body.getReader();
-          const chunks = [];
-          let received = 0;
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            chunks.push(value);
-            received += value.length;
-            const p = Math.min(99, Math.round((received / total) * 100));
-            pct.textContent = `${p}%`;
-            fill.style.width = `${p}%`;
-          }
-          const blob = new Blob(chunks);
-          triggerBlobSave(blob, filename);
-        } else {
-          fill.style.width = "85%";
-          const blob = await response.blob();
-          triggerBlobSave(blob, filename);
-        }
-
-        fill.style.width = "100%";
-        pct.textContent = "100%";
-        title.style.color = "var(--success)";
-        title.textContent = `Saved Offline: ${filename}`;
-        msg.textContent = "Saved to your device's Downloads folder! You can play it offline anytime in the Player tab.";
-        showToast("Offline file saved to device!");
-      } catch (err) {
-        fill.style.width = "0%";
-        pct.textContent = "Failed";
-        title.style.color = "var(--danger)";
-        title.textContent = "Download Could Not Complete";
-        msg.textContent = err.message || "Unable to download this file right now.";
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    $("startDownloadBtn").onclick = async () => {
-      const rawUrl = $("dlUrlInput").value.trim();
-      if (!rawUrl) return showToast("Paste a video or YouTube link first");
-
-      if (/\.(mp4|webm|mp3|m4a|wav|flac|ogg|mov)(\?|$)/i.test(rawUrl)) {
-        const cleanName = rawUrl.split("/").pop().split("?")[0] || `viora-media.${selectedFormatObj.ext}`;
-        await fetchAndSaveOffline(rawUrl, cleanName);
-        return;
-      }
-
-      const apiBase = (activeBackendEndpoint || (!isGuestAppMode ? $("backendUrlInput").value.trim() : "")).replace(/\/$/, "");
-      if (!apiBase) {
-        if (!isGuestAppMode) {
-          $("privateServerBox").classList.add("unlocked");
-          $("backendUrlInput").focus();
-        }
-        const card = $("dlStatusCard");
-        card.classList.add("show");
-        $("dlStatusTitle").style.color = "var(--warning)";
-        $("dlStatusTitle").textContent = "Service Unavailable";
-        $("dlStatusPct").textContent = "";
-        $("dlProgressFill").style.width = "0%";
-        $("dlStatusMsg").textContent = isGuestAppMode
-          ? "Please ask the app owner for an updated invite link to download social media links."
-          : "Connect your private server URL in the box below once, then use 🔗 Share App to share with friends.";
-        return;
-      }
-
-      if (!isGuestAppMode) {
-        localStorage.setItem("viora_backend_url", apiBase);
-      }
-      const apiEndpoint = `${apiBase}/api/download?url=${encodeURIComponent(rawUrl)}&format=${encodeURIComponent(selectedFormatObj.id)}`;
-      await fetchAndSaveOffline(apiEndpoint, `viora-${selectedFormatObj.id}.${selectedFormatObj.ext}`);
-    };
-
-    // Modals
+    // Queue Modal
     $("openQueueBtn").onclick = () => $("queueModal").classList.add("open");
     $("closeQueueBtn").onclick = () => $("queueModal").classList.remove("open");
     $("shuffleBtn").onclick = () => {
@@ -3026,9 +3176,6 @@
       currentIndex = -1;
       renderPlaylist();
     };
-
-    $("openHelpBtn").onclick = () => $("helpModal").classList.add("open");
-    $("closeHelpBtn").onclick = () => $("helpModal").classList.remove("open");
   </script>
 </body>
 </html>
