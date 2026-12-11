@@ -1,4 +1,4 @@
-const CACHE_NAME = "viora-play-v3";
+const CACHE_NAME = "viora-play-v4";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -20,7 +20,6 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const reqUrl = new URL(event.request.url);
-  // Never intercept cross-origin API downloads or external media streams
   if (reqUrl.origin !== self.location.origin) return;
 
   event.respondWith(

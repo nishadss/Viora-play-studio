@@ -1,7 +1,7 @@
 {
   "name": "Viora Play Studio",
   "short_name": "Viora Play",
-  "description": "Pro Video Player, Editor & 1-Click Offline MP4/MP3 Downloader",
+  "description": "Pro Video Player, Background Audio, Editor & Fast Offline Downloader",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
