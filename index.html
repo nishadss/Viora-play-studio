@@ -9,12 +9,12 @@
   <title>Viora Play Studio</title>
   <style>
     :root {
-      --bg-base: #090910;
-      --bg-surface: #11111c;
+      --bg-base: #08080e;
+      --bg-surface: #11111b;
       --bg-elevated: #191928;
-      --bg-hover: #242438;
+      --bg-hover: #232338;
       --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(139, 92, 246, 0.42);
+      --border-strong: rgba(139, 92, 246, 0.45);
       --text-primary: #f4f4f8;
       --text-secondary: #a1a1aa;
       --text-muted: #71717a;
@@ -27,8 +27,8 @@
       --success: #10b981;
       --danger: #ef4444;
       --warning: #f59e0b;
-      --radius: 14px;
-      --radius-sm: 9px;
+      --radius: 16px;
+      --radius-sm: 10px;
     }
 
     * {
@@ -48,9 +48,9 @@
       overflow-x: hidden;
     }
 
-    /* Header */
+    /* Compact Header */
     .app-header {
-      background: rgba(17, 17, 28, 0.94);
+      background: rgba(17, 17, 27, 0.94);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
@@ -61,7 +61,7 @@
     }
 
     .header-top {
-      max-width: 1200px;
+      max-width: 1160px;
       margin: 0 auto 10px auto;
       display: flex;
       align-items: center;
@@ -72,13 +72,13 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       background: linear-gradient(145deg, #1b1630, #101c26);
       border: 1px solid rgba(139, 92, 246, 0.45);
@@ -88,12 +88,6 @@
       flex-shrink: 0;
     }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
     .brand-title-row {
       display: flex;
       align-items: center;
@@ -101,7 +95,7 @@
     }
 
     .brand-name {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       background: linear-gradient(90deg, #fff, #e0e7ff);
       -webkit-background-clip: text;
@@ -110,7 +104,7 @@
     }
 
     .studio-badge {
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       padding: 2px 6px;
@@ -121,18 +115,15 @@
       text-transform: uppercase;
     }
 
-    .now-playing-sub {
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 220px;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .icon-btn {
-      width: 34px;
       height: 34px;
+      padding: 0 10px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg-elevated);
@@ -140,6 +131,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -149,14 +143,23 @@
       border-color: var(--border-strong);
     }
 
+    .badge-count {
+      background: var(--violet);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+
     /* 3-Column Tab Bar */
     .nav-tabs {
-      max-width: 1200px;
+      max-width: 1160px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      background: #0c0c15;
+      background: #0b0b13;
       padding: 4px;
       border-radius: 11px;
       border: 1px solid var(--border);
@@ -190,30 +193,71 @@
       flex-shrink: 0;
     }
 
-    /* Main Wrap */
+    /* Main Layout */
     .main-wrap {
-      max-width: 1200px;
+      max-width: 1160px;
       width: 100%;
       margin: 0 auto;
-      padding: 12px 14px 28px 14px;
+      padding: 12px 14px 24px 14px;
       flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
     .tab-panel {
       display: none;
+      flex: 1;
     }
 
     .tab-panel.active {
-      display: block;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Clean Top Bar for Player */
-    .player-top-bar {
+    /* Clean Link Bar on Player Page */
+    .link-bar-row {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
       align-items: center;
+    }
+
+    .url-bar {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 4px 5px 4px 12px;
+      gap: 6px;
+    }
+
+    .url-bar:focus-within {
+      border-color: var(--violet-light);
+    }
+
+    .url-bar input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .pill-mini {
+      background: rgba(6, 182, 212, 0.16);
+      color: var(--cyan-light);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-primary {
@@ -227,6 +271,7 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       white-space: nowrap;
     }
@@ -246,6 +291,7 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       white-space: nowrap;
     }
@@ -255,102 +301,38 @@
       border-color: var(--border-strong);
     }
 
-    .url-bar {
-      display: flex;
-      align-items: center;
-      flex: 1;
-      min-width: 240px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 3px 4px 3px 10px;
-      gap: 5px;
-    }
-
-    .url-bar:focus-within {
-      border-color: var(--violet-light);
-    }
-
-    .url-bar input {
-      flex: 1;
-      min-width: 0;
-      background: transparent;
-      border: none;
-      color: var(--text-primary);
-      font-size: 0.84rem;
-      outline: none;
-    }
-
-    .pill-mini {
-      background: rgba(6, 182, 212, 0.16);
-      color: var(--cyan-light);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-      padding: 5px 9px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .badge-count {
-      background: var(--violet);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 99px;
-    }
-
-    /* Stage Card */
+    /* ==================== BIG CLEAN VIDEO STAGE ==================== */
     .stage-card {
-      background: #040408;
+      background: #000;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       position: relative;
       user-select: none;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
-    }
-
-    /* Phone / Viewport Fullscreen Mode */
-    .stage-card.phone-fullscreen {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      max-height: 100dvh;
-      z-index: 100;
-      border-radius: 0;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      background: #000;
-    }
-
-    .stage-card.phone-fullscreen .video-stage {
-      flex: 1;
-      height: 100%;
-      max-height: none;
-      aspect-ratio: auto;
-    }
-
-    .stage-card.phone-fullscreen .pro-dock {
-      background: rgba(12, 12, 20, 0.94);
-      padding-bottom: max(10px, env(safe-area-inset-bottom));
-    }
-
-    .video-stage {
-      position: relative;
       width: 100%;
+      flex: 1;
+      min-height: 320px;
+      max-height: 78vh;
       aspect-ratio: 16 / 9;
-      min-height: 240px;
-      max-height: 74vh;
-      background: #000;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Complete Fullscreen Mode (Works seamlessly on iPhone, Android, and Desktop) */
+    .stage-card.is-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      min-height: 100dvh !important;
+      aspect-ratio: auto !important;
+      z-index: 9999 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      background: #000 !important;
     }
 
     .video-transform-wrap {
@@ -371,36 +353,66 @@
       transition: filter 0.18s ease;
     }
 
-    /* Aspect ratio framing classes */
-    .video-stage.ar-16-9 video#mainVideo { aspect-ratio: 16 / 9; object-fit: cover; }
-    .video-stage.ar-21-9 video#mainVideo { aspect-ratio: 21 / 9; object-fit: cover; }
-    .video-stage.ar-4-3 video#mainVideo { aspect-ratio: 4 / 3; object-fit: cover; }
-    .video-stage.ar-9-16 video#mainVideo { aspect-ratio: 9 / 16; object-fit: cover; max-width: 56.25%; }
-    .video-stage.ar-cover video#mainVideo { object-fit: cover; }
-    .video-stage.ar-fill video#mainVideo { object-fit: fill; }
+    /* Aspect Ratio Modes inside Player */
+    .stage-card.ar-cover video#mainVideo { object-fit: cover; }
+    .stage-card.ar-fill video#mainVideo { object-fit: fill; }
+    .stage-card.ar-16-9 video#mainVideo { aspect-ratio: 16 / 9; object-fit: cover; }
+    .stage-card.ar-21-9 video#mainVideo { aspect-ratio: 21 / 9; object-fit: cover; }
+    .stage-card.ar-4-3 video#mainVideo { aspect-ratio: 4 / 3; object-fit: cover; }
+    .stage-card.ar-9-16 video#mainVideo { aspect-ratio: 9 / 16; object-fit: cover; max-width: 56.25%; }
 
-    /* Gesture Touch Surface */
+    /* Custom Malayalam & UTF-8 Subtitle Overlay */
+    #subtitleOverlay {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 64px;
+      z-index: 11;
+      text-align: center;
+      pointer-events: none;
+      display: none;
+      transition: bottom 0.2s ease;
+    }
+
+    .stage-card.controls-hidden #subtitleOverlay {
+      bottom: 24px;
+    }
+
+    #subtitleText {
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 1rem;
+      line-height: 1.45;
+      font-weight: 500;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+      max-width: 100%;
+      word-wrap: break-word;
+    }
+
+    /* Gesture Touch Zone */
     #gestureZone {
       position: absolute;
       inset: 0;
       z-index: 8;
-      touch-action: none;
+      touch-action: pan-y;
     }
 
-    /* Clean Empty / Drop Video Page */
+    /* Empty / Drop Video Screen */
     .empty-overlay {
       position: absolute;
       inset: 0;
-      z-index: 12;
-      background: radial-gradient(circle at center, rgba(28, 26, 48, 0.92), rgba(9, 9, 16, 0.98));
+      z-index: 15;
+      background: radial-gradient(circle at center, rgba(28, 25, 48, 0.94), rgba(8, 8, 14, 0.98));
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 24px;
-      gap: 12px;
-      cursor: pointer;
+      gap: 14px;
     }
 
     .empty-overlay.hidden {
@@ -408,23 +420,24 @@
     }
 
     .drop-ring {
-      width: 68px;
-      height: 68px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       background: rgba(124, 58, 237, 0.16);
-      border: 1.5px dashed rgba(167, 139, 250, 0.6);
+      border: 1.5px dashed rgba(167, 139, 250, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--violet-light);
-      box-shadow: 0 0 28px rgba(124, 58, 237, 0.25);
+      box-shadow: 0 0 32px rgba(124, 58, 237, 0.28);
+      cursor: pointer;
     }
 
     /* YouTube Container */
     #ytContainer {
       position: absolute;
       inset: 0;
-      z-index: 16;
+      z-index: 18;
       background: #000;
       display: none;
       flex-direction: column;
@@ -435,9 +448,9 @@
     }
 
     .yt-top-bar {
-      background: linear-gradient(90deg, rgba(124, 58, 237, 0.32), rgba(6, 182, 212, 0.24));
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 7px 12px;
+      background: rgba(15, 15, 25, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -458,7 +471,7 @@
     .btn-yt-close {
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 5px 10px;
       border-radius: 7px;
       font-weight: 600;
@@ -472,13 +485,72 @@
       border: none;
     }
 
-    /* HUD */
+    /* Top Overlay Bar inside Player (Title, Lock, More ⋮) */
+    .player-hud-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 14;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+      padding: 12px 14px 22px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: opacity 0.22s ease;
+    }
+
+    .stage-card.controls-hidden .player-hud-top {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hud-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .hud-top-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hud-pill-btn {
+      background: rgba(20, 20, 32, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hud-pill-btn:hover, .hud-pill-btn.active {
+      background: var(--violet);
+      border-color: var(--violet-light);
+    }
+
+    /* Gesture Feedback HUD */
     .gesture-hud {
       position: absolute;
-      top: 46%;
+      top: 48%;
       left: 50%;
       transform: translate(-50%, -50%);
-      z-index: 22;
+      z-index: 25;
       background: rgba(12, 12, 22, 0.88);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -501,8 +573,8 @@
       position: absolute;
       top: 14px;
       left: 14px;
-      z-index: 25;
-      background: rgba(124, 58, 237, 0.92);
+      z-index: 30;
+      background: rgba(124, 58, 237, 0.94);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 8px 14px;
@@ -519,36 +591,36 @@
       display: inline-flex;
     }
 
-    /* Controls Overlay */
+    /* Bottom Overlay Controls inside Player */
     .controls-overlay {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 10;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.68) 65%, transparent 100%);
-      padding: 24px 12px 10px 12px;
+      z-index: 14;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.68) 68%, transparent 100%);
+      padding: 24px 12px max(10px, env(safe-area-inset-bottom)) 12px;
       transition: opacity 0.22s ease;
     }
 
-    .controls-overlay.hidden-controls {
+    .stage-card.controls-hidden .controls-overlay {
       opacity: 0;
       pointer-events: none;
     }
 
     .seek-wrap {
       position: relative;
-      height: 18px;
+      height: 20px;
       display: flex;
       align-items: center;
       cursor: pointer;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .seek-track {
       width: 100%;
       height: 5px;
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.24);
       border-radius: 99px;
       position: relative;
       overflow: hidden;
@@ -570,7 +642,7 @@
 
     .seek-tooltip {
       position: absolute;
-      bottom: 22px;
+      bottom: 24px;
       transform: translateX(-50%);
       background: #11111c;
       border: 1px solid var(--border-strong);
@@ -586,29 +658,28 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 4px;
     }
 
     .ctrl-group {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .ctrl-btn {
       background: transparent;
       border: none;
       color: #fff;
-      min-width: 32px;
-      height: 32px;
-      padding: 0 6px;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 7px;
       border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
     }
 
@@ -618,64 +689,85 @@
 
     .ctrl-btn.active {
       color: var(--cyan-light);
-      background: rgba(6, 182, 212, 0.2);
+      background: rgba(6, 182, 212, 0.22);
     }
 
     .time-display {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: #e5e7eb;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .vol-slider {
-      width: 62px;
+      width: 56px;
       accent-color: var(--cyan);
       cursor: pointer;
     }
 
-    select.ctrl-select {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 6px;
-      padding: 4px 6px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      outline: none;
-      cursor: pointer;
+    @media (max-width: 480px) {
+      .vol-slider { display: none; }
     }
 
-    select.ctrl-select option {
-      background: #12121e;
-      color: #fff;
+    /* ==================== IN-PLAYER "MORE" SHEET (MX PLAYER STYLE) ==================== */
+    .more-sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 28;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
     }
 
-    /* Pro Video Options Dock (Fullscreen, Aspect Ratio, Zoom, Brightness, HDR) */
-    .pro-dock {
-      background: var(--bg-surface);
-      padding: 10px 12px;
-      border-top: 1px solid var(--border);
+    .more-sheet-backdrop.open {
+      display: flex;
+    }
+
+    .more-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 82%;
+      overflow-y: auto;
+      background: rgba(16, 16, 26, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-strong);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-radius: 18px 18px 0 0;
+      padding: 14px 16px max(16px, env(safe-area-inset-bottom)) 16px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 12px;
     }
 
-    .pro-row {
+    .sheet-header {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
       align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sheet-section-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      display: flex;
       justify-content: space-between;
     }
 
-    .chip-group {
+    .chip-wrap {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      align-items: center;
     }
 
-    .pro-chip {
+    .opt-chip {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       color: var(--text-primary);
@@ -687,58 +779,63 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: all 0.16s;
     }
 
-    .pro-chip:hover {
-      background: var(--bg-hover);
-      border-color: var(--border-strong);
-    }
-
-    .pro-chip.active {
+    .opt-chip.active {
       border-color: var(--cyan);
-      background: rgba(6, 182, 212, 0.16);
+      background: rgba(6, 182, 212, 0.18);
       color: var(--cyan-light);
     }
 
-    .pro-chip.hdr-on {
+    .opt-chip.hdr-on {
       background: var(--hdr-grad);
       border-color: transparent;
       color: #fff;
-      box-shadow: 0 3px 12px rgba(239, 68, 68, 0.35);
     }
 
-    .slider-pill {
-      display: inline-flex;
+    .range-row {
+      display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 10px;
       background: var(--bg-elevated);
+      padding: 8px 11px;
+      border-radius: 9px;
       border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-secondary);
+      font-size: 0.78rem;
     }
 
-    .slider-pill input[type="range"] {
-      width: 78px;
+    .range-row input[type="range"] {
+      flex: 1;
       accent-color: var(--violet-light);
       cursor: pointer;
     }
 
-    /* Collapsible Queue Drawer (Hidden by default so first page stays clean) */
-    .playlist-drawer {
-      margin-top: 12px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
+    /* Collapsible Queue Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
       display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
 
-    .playlist-drawer.open {
-      display: block;
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 18px;
     }
 
     .pl-item {
@@ -746,7 +843,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-radius: 8px;
       background: var(--bg-elevated);
       margin-top: 6px;
@@ -756,10 +853,10 @@
 
     .pl-item.active {
       border: 1px solid var(--cyan);
-      background: rgba(6, 182, 212, 0.1);
+      background: rgba(6, 182, 212, 0.12);
     }
 
-    /* Editor & Downloader Panels */
+    /* Editor & Downloader Cards */
     .studio-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -838,6 +935,21 @@
       gap: 8px;
     }
 
+    select.ctrl-select {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    select.ctrl-select option {
+      background: #12121e;
+      color: #fff;
+    }
+
     /* Downloader */
     .dl-input-row {
       display: flex;
@@ -878,7 +990,7 @@
 
     .quality-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
       gap: 9px;
       margin: 12px 0;
     }
@@ -898,85 +1010,48 @@
 
     .q-title {
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       margin-bottom: 2px;
     }
 
     .q-meta {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--text-secondary);
     }
 
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(6px);
+    .dl-result-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .modal-backdrop.open {
+    .dl-result-box.show {
       display: flex;
     }
 
-    .modal-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      max-width: 620px;
-      width: 100%;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 18px;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    pre.code-block {
-      background: #08080f;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.75rem;
-      color: #a5f3fc;
-      overflow-x: auto;
-      line-height: 1.5;
-      margin: 10px 0;
-    }
-
-    .shortcut-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 7px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.82rem;
-    }
-
-    kbd {
+    details.adv-details {
+      margin-top: 14px;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-family: monospace;
-      font-size: 0.76rem;
-      color: var(--cyan-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+
+    details.adv-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
     #toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: #181828;
@@ -986,7 +1061,7 @@
       border-radius: 99px;
       font-size: 0.82rem;
       font-weight: 600;
-      z-index: 120;
+      z-index: 10050;
       opacity: 0;
       pointer-events: none;
       transition: all 0.2s ease;
@@ -1016,20 +1091,18 @@
             <polygon points="10.5,8.5 15.5,11.5 10.5,14.5" fill="url(#vioraGrad)"/>
           </svg>
         </div>
-        <div class="brand-text">
-          <div class="brand-title-row">
-            <span class="brand-name">Viora Play</span>
-            <span class="studio-badge">Studio</span>
-          </div>
-          <span class="now-playing-sub" id="headerTrackName">Ready — Open or Paste Video Link</span>
+        <div class="brand-title-row">
+          <span class="brand-name">Viora Play</span>
+          <span class="studio-badge">Studio</span>
         </div>
       </div>
 
-      <button class="icon-btn" id="openHelpBtn" title="Controls & Shortcuts">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <button class="icon-btn" id="openQueueBtn" title="Video Playlist Queue">
+          Queue <span class="badge-count" id="playlistCount">0</span>
+        </button>
+        <button class="icon-btn" id="openHelpBtn" title="Gesture Guide">?</button>
+      </div>
     </div>
 
     <nav class="nav-tabs" role="tablist">
@@ -1050,156 +1123,178 @@
 
   <main class="main-wrap">
 
-    <!-- ==================== TAB 1: CLEAN VIDEO PLAYER ==================== -->
+    <!-- ==================== TAB 1: CLEAN MX-STYLE VIDEO PLAYER ==================== -->
     <section id="playerTab" class="tab-panel active">
-      <div class="player-top-bar">
-        <button class="btn-primary" id="openFilesBtn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-          Play Video
+      <!-- Single Clean Link Input Bar -->
+      <div class="link-bar-row">
+        <div class="url-bar">
+          <input type="text" id="playerUrlInput" placeholder="Paste Video or YouTube URL..." />
+          <button class="pill-mini" id="pasteLinkBtn">Paste</button>
+          <button class="btn-primary" style="padding:6px 12px;" id="loadUrlBtn">Play</button>
+        </div>
+        <button class="btn-secondary" id="openFilesBtn" title="Open Local Video">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          Files
         </button>
         <input type="file" id="fileInput" accept="video/*,audio/*,.mkv,.webm,.mp4,.mov,.srt,.vtt" multiple hidden />
         <input type="file" id="subInput" accept=".srt,.vtt" hidden />
-
-        <div class="url-bar">
-          <input type="text" id="playerUrlInput" placeholder="Paste Video / YouTube Link..." />
-          <button class="pill-mini" id="pasteLinkBtn">Paste</button>
-          <button class="pill-mini" id="loadSampleBtn">Sample</button>
-          <button class="btn-secondary" style="padding:6px 11px;" id="loadUrlBtn">Load</button>
-        </div>
-
-        <button class="btn-secondary" id="toggleQueueBtn" title="Video Queue">
-          Queue <span class="badge-count" id="playlistCount">0</span>
-        </button>
       </div>
 
-      <!-- Main Video Stage -->
+      <!-- Big Clean Video Screen (NO cluttered text or buttons below it!) -->
       <div class="stage-card" id="stageCard">
-        <div class="video-stage" id="videoStage">
-          <div class="video-transform-wrap" id="videoTransformWrap">
-            <video id="mainVideo" playsinline crossorigin="anonymous"></video>
+        <div class="video-transform-wrap" id="videoTransformWrap">
+          <video id="mainVideo" playsinline webkit-playsinline preload="metadata"></video>
+        </div>
+
+        <!-- Custom Malayalam & UTF-8 Subtitle Renderer -->
+        <div id="subtitleOverlay"><span id="subtitleText"></span></div>
+
+        <!-- Touch & Gesture Surface -->
+        <div id="gestureZone"></div>
+        <div class="gesture-hud" id="gestureHud">100%</div>
+
+        <button id="unlockBtn">🔒 Unlock</button>
+
+        <!-- Top Inside-Video HUD Bar -->
+        <div class="player-hud-top" id="playerHudTop">
+          <div class="hud-title" id="hudVideoTitle">Viora Play Studio</div>
+          <div class="hud-top-btns">
+            <button class="hud-pill-btn" id="lockBtn" title="Lock Screen">🔒</button>
+            <button class="hud-pill-btn" id="openMoreBtn" title="More Video Controls">⋮ More</button>
           </div>
-          <div id="gestureZone"></div>
-          <div class="gesture-hud" id="gestureHud">100%</div>
+        </div>
 
-          <button id="unlockBtn">🔒 Unlock Screen</button>
+        <!-- Clean Welcome / Drop Video Screen -->
+        <div class="empty-overlay" id="emptyOverlay">
+          <div class="drop-ring" id="dropRingBtn">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+          <h2 style="font-size:1.18rem; font-weight:700;">Play Video or Drop Video</h2>
+          <p style="font-size:0.82rem; color:var(--text-secondary); max-width:340px;">
+            Tap below to pick a video from your phone/PC, drop files here, or paste a link above.
+          </p>
+          <div style="display:flex; gap:10px; margin-top:4px;">
+            <button class="btn-primary" id="heroSelectBtn">Select Video</button>
+            <button class="btn-secondary" id="emptySampleBtn">Demo Video</button>
+          </div>
+        </div>
 
-          <!-- Clean Play / Drop Video Welcome Overlay -->
-          <div class="empty-overlay" id="emptyOverlay">
-            <div class="drop-ring">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <!-- YouTube Embed Overlay -->
+        <div id="ytContainer">
+          <div class="yt-top-bar">
+            <span style="color:#fde68a; font-weight:600;">YouTube Player</span>
+            <div style="display:flex; gap:6px;">
+              <a id="ytExternalLink" href="https://youtube.com" target="_blank" rel="noopener" class="btn-yt-ext">Open App</a>
+              <button id="ytFsBtn" class="btn-yt-close">⛶ Fullscreen</button>
+              <button id="closeYtBtn" class="btn-yt-close">✕</button>
             </div>
-            <h2 style="font-size:1.15rem; font-weight:700;">Play Video or Drop Video</h2>
-            <p style="font-size:0.82rem; color:var(--text-secondary); max-width:360px;">
-              Tap to choose a video from your device, drop files here, or paste any MP4 / YouTube link above.
-            </p>
-            <div style="display:flex; gap:8px; margin-top:4px; flex-wrap:wrap; justify-content:center;">
-              <button class="btn-primary" id="heroSelectBtn">Choose Video</button>
-              <button class="btn-secondary" id="emptySampleBtn">Demo Video</button>
+          </div>
+          <iframe id="ytFrame" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+
+        <!-- Bottom Inside-Video Controls -->
+        <div class="controls-overlay" id="controlsOverlay">
+          <div class="seek-wrap" id="seekWrap">
+            <div class="seek-tooltip" id="seekTooltip">00:00</div>
+            <div class="seek-track">
+              <div class="seek-buffer" id="seekBuffer"></div>
+              <div class="seek-fill" id="seekFill"></div>
             </div>
           </div>
 
-          <!-- YouTube Embed Overlay -->
-          <div id="ytContainer">
-            <div class="yt-top-bar">
-              <span style="color:#fde68a; font-weight:600;">YouTube Player</span>
-              <div style="display:flex; gap:6px;">
-                <a id="ytExternalLink" href="https://youtube.com" target="_blank" rel="noopener" class="btn-yt-ext">Open YouTube</a>
-                <button id="ytPhoneFsBtn" class="btn-yt-close">Phone Fullscreen</button>
-                <button id="closeYtBtn" class="btn-yt-close">Close</button>
-              </div>
-            </div>
-            <iframe id="ytFrame" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-
-          <!-- Auto-Hiding Playback Controls -->
-          <div class="controls-overlay" id="controlsOverlay">
-            <div class="seek-wrap" id="seekWrap">
-              <div class="seek-tooltip" id="seekTooltip">00:00</div>
-              <div class="seek-track">
-                <div class="seek-buffer" id="seekBuffer"></div>
-                <div class="seek-fill" id="seekFill"></div>
-              </div>
+          <div class="controls-row">
+            <div class="ctrl-group">
+              <button class="ctrl-btn" id="playPauseBtn" title="Play/Pause">
+                <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </button>
+              <button class="ctrl-btn" id="rewBtn">-10s</button>
+              <button class="ctrl-btn" id="fwdBtn">+10s</button>
+              <button class="ctrl-btn" id="muteBtn" title="Mute">🔊</button>
+              <input type="range" class="vol-slider" id="volSlider" min="0" max="1" step="0.02" value="1" />
+              <span class="time-display" id="timeDisplay">00:00 / 00:00</span>
             </div>
 
-            <div class="controls-row">
-              <div class="ctrl-group">
-                <button class="ctrl-btn" id="playPauseBtn" title="Play/Pause">
-                  <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                </button>
-                <button class="ctrl-btn" id="rewBtn">-10s</button>
-                <button class="ctrl-btn" id="fwdBtn">+10s</button>
-                <button class="ctrl-btn" id="muteBtn" title="Mute">🔊</button>
-                <input type="range" class="vol-slider" id="volSlider" min="0" max="1" step="0.02" value="1" />
-                <span class="time-display" id="timeDisplay">00:00 / 00:00</span>
-              </div>
-
-              <div class="ctrl-group">
-                <select class="ctrl-select" id="speedSelect" title="Speed">
-                  <option value="0.5">0.5x</option>
-                  <option value="0.75">0.75x</option>
-                  <option value="1" selected>1x</option>
-                  <option value="1.25">1.25x</option>
-                  <option value="1.5">1.5x</option>
-                  <option value="2">2x</option>
-                </select>
-                <button class="ctrl-btn" id="ccBtn" title="Subtitles">CC</button>
-                <button class="ctrl-btn" id="pipBtn" title="PiP">PiP</button>
-                <button class="ctrl-btn" id="fsBtn" title="True Fullscreen">⛶</button>
-              </div>
+            <div class="ctrl-group">
+              <button class="ctrl-btn" id="ccQuickBtn" title="Subtitles">CC</button>
+              <button class="ctrl-btn" id="moreBottomBtn" title="More Options">⋮</button>
+              <button class="ctrl-btn" id="fsBtn" title="Fullscreen">⛶</button>
             </div>
           </div>
         </div>
 
-        <!-- Pro Video Options Dock (Fullscreen, Aspect Ratio, Zoom, Brightness, HDR) -->
-        <div class="pro-dock">
-          <div class="pro-row">
-            <div class="chip-group">
-              <button class="pro-chip" id="phoneFsBtn">📱 Phone Fullscreen</button>
-              <button class="pro-chip" id="nativeFsBtn">⛶ Fullscreen</button>
-              <button class="pro-chip" id="aspectBtn">📐 Ratio: Fit</button>
-              <button class="pro-chip" id="zoomBtn">🔍 Zoom: 1.0x</button>
-              <button class="pro-chip" id="hdrBtn">✨ HDR: OFF</button>
+        <!-- IN-PLAYER "MORE" SHEET (All Aspect Ratio, Brightness, HDR, Zoom, Malayalam Subtitles live INSIDE here!) -->
+        <div class="more-sheet-backdrop" id="moreSheetBackdrop">
+          <div class="more-sheet" id="moreSheet">
+            <div class="sheet-header">
+              <strong style="font-size:0.95rem;">Video Controls & Options</strong>
+              <button class="icon-btn" id="closeMoreBtn">✕</button>
             </div>
-            <div class="chip-group">
-              <button class="pro-chip" id="lockBtn">🔒 Lock</button>
-              <button class="pro-chip" id="shotBtn">📸 Snap</button>
-              <button class="pro-chip" id="loopBtn">🔁 Loop: Off</button>
-            </div>
-          </div>
 
-          <div class="pro-row">
-            <div class="chip-group">
-              <div class="slider-pill">
-                <span>☀️ Brightness</span>
+            <!-- 1. Aspect Ratio -->
+            <div>
+              <div class="sheet-section-label"><span>Aspect Ratio / Screen Fit</span><span id="arStatusLabel">Fit</span></div>
+              <div class="chip-wrap" id="arChips">
+                <button class="opt-chip active" data-ar="">Fit</button>
+                <button class="opt-chip" data-ar="ar-cover">Fill Crop</button>
+                <button class="opt-chip" data-ar="ar-16-9">16:9</button>
+                <button class="opt-chip" data-ar="ar-21-9">21:9</button>
+                <button class="opt-chip" data-ar="ar-4-3">4:3</button>
+                <button class="opt-chip" data-ar="ar-9-16">9:16</button>
+                <button class="opt-chip" data-ar="ar-fill">Stretch</button>
+              </div>
+            </div>
+
+            <!-- 2. Brightness & HDR -->
+            <div>
+              <div class="sheet-section-label"><span>Brightness & HDR</span><span id="brightnessVal">100%</span></div>
+              <div class="range-row">
+                <span>☀️</span>
                 <input type="range" id="brightnessSlider" min="30" max="200" value="100" />
-                <span id="brightnessVal">100%</span>
-              </div>
-              <div class="slider-pill">
-                <span>🔍 Zoom</span>
-                <input type="range" id="zoomSlider" min="100" max="300" value="100" />
-                <span id="zoomVal">1.0x</span>
+                <button class="opt-chip" id="hdrBtn">✨ HDR: OFF</button>
               </div>
             </div>
-            <div class="chip-group">
-              <button class="pro-chip" id="resetViewBtn">↺ Reset View</button>
-              <button class="pro-chip" id="loadSubBtn">💬 +Sub</button>
-              <button class="pro-chip" id="sendToEditorBtn">✂️ Open in Editor</button>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Collapsible Queue Drawer (Only opens when user clicks Queue) -->
-      <div class="playlist-drawer" id="playlistDrawer">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:0.88rem;">Video Queue</strong>
-          <div style="display:flex; gap:6px;">
-            <button class="pro-chip" id="shuffleBtn">🔀 Shuffle</button>
-            <button class="pro-chip" id="clearPlaylistBtn">Clear</button>
+            <!-- 3. Zoom -->
+            <div>
+              <div class="sheet-section-label"><span>Screen Zoom (Pinch or Slide)</span><span id="zoomVal">1.0x</span></div>
+              <div class="range-row">
+                <span>🔍</span>
+                <input type="range" id="zoomSlider" min="100" max="300" value="100" />
+                <button class="opt-chip" id="resetViewBtn">Reset</button>
+              </div>
+            </div>
+
+            <!-- 4. Subtitles (Malayalam & English .SRT/.VTT) -->
+            <div>
+              <div class="sheet-section-label"><span>Subtitles (മലയാളം / English .SRT/.VTT)</span><span id="subStatusLabel">Off</span></div>
+              <div class="chip-wrap">
+                <button class="opt-chip" id="addSubBtn">💬 + Add Subtitle File</button>
+                <button class="opt-chip" id="toggleSubBtn">CC: Off</button>
+                <button class="opt-chip" id="subSizeBtn">Size: Normal</button>
+                <button class="opt-chip" id="subDelayMinusBtn">-0.5s</button>
+                <button class="opt-chip" id="subDelayPlusBtn">+0.5s</button>
+              </div>
+            </div>
+
+            <!-- 5. Speed, Loop & Tools -->
+            <div>
+              <div class="sheet-section-label"><span>Playback Speed & Tools</span></div>
+              <div class="chip-wrap" id="speedChips">
+                <button class="opt-chip" data-spd="0.5">0.5x</button>
+                <button class="opt-chip" data-spd="0.75">0.75x</button>
+                <button class="opt-chip active" data-spd="1">1x</button>
+                <button class="opt-chip" data-spd="1.25">1.25x</button>
+                <button class="opt-chip" data-spd="1.5">1.5x</button>
+                <button class="opt-chip" data-spd="2">2x</button>
+              </div>
+              <div class="chip-wrap" style="margin-top:8px;">
+                <button class="opt-chip" id="loopBtn">🔁 Loop: Off</button>
+                <button class="opt-chip" id="pipBtn">📺 PiP</button>
+                <button class="opt-chip" id="shotBtn">📸 Snapshot</button>
+                <button class="opt-chip" id="sendToEditorBtn">✂️ Edit Video</button>
+              </div>
+            </div>
           </div>
-        </div>
-        <div id="playlistItems">
-          <p style="font-size:0.8rem; color:var(--text-muted); padding:10px 0;">No videos in queue.</p>
         </div>
       </div>
     </section>
@@ -1221,7 +1316,7 @@
         <div class="editor-grid">
           <div>
             <div class="editor-preview-box">
-              <video id="editorVideo" controls playsinline crossorigin="anonymous"></video>
+              <video id="editorVideo" controls playsinline webkit-playsinline></video>
             </div>
             <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
               <button class="btn-secondary" id="setStartBtn">Set Start = Current</button>
@@ -1250,7 +1345,7 @@
 
             <div class="control-box">
               <label><span>HDR & Color Grade</span></label>
-              <select class="ctrl-select" id="edFilterSelect" style="width:100%; padding:8px;">
+              <select class="ctrl-select" id="edFilterSelect" style="width:100%;">
                 <option value="none">Original (None)</option>
                 <option value="contrast(1.22) saturate(1.38) brightness(1.08)">HDR Vivid Pro</option>
                 <option value="contrast(1.15) sepia(0.22) brightness(0.95)">Cinema Warm</option>
@@ -1260,12 +1355,12 @@
             </div>
 
             <div style="display:flex; flex-direction:column; gap:8px;">
-              <button class="btn-primary" id="exportVideoBtn" style="justify-content:center; padding:11px;">
+              <button class="btn-primary" id="exportVideoBtn" style="padding:11px;">
                 🎬 Export Trimmed Video (.webm)
               </button>
               <div class="btn-grid">
-                <button class="btn-secondary" id="exportAudioBtn" style="justify-content:center;">🎵 Extract Audio</button>
-                <button class="btn-secondary" id="exportFrameBtn" style="justify-content:center;">🖼️ Save Frame PNG</button>
+                <button class="btn-secondary" id="exportAudioBtn">🎵 Extract Audio</button>
+                <button class="btn-secondary" id="exportFrameBtn">🖼️ Save Frame PNG</button>
               </div>
               <p id="exportStatus" style="font-size:0.78rem; color:var(--cyan-light); text-align:center;"></p>
             </div>
@@ -1277,109 +1372,91 @@
     <!-- ==================== TAB 3: DOWNLOADER ==================== -->
     <section id="downloaderTab" class="tab-panel">
       <div class="studio-card">
-        <h2 class="section-title">Media URL Downloader</h2>
-        <p class="section-sub">Download direct MP4/MP3 links immediately, or connect your self-hosted yt-dlp API for YouTube & Instagram.</p>
+        <h2 class="section-title">Video & Audio Downloader</h2>
+        <p class="section-sub">Paste any YouTube, Instagram, Facebook, X, or direct MP4/MP3 link to download.</p>
 
         <div class="dl-input-row">
           <div class="dl-input-wrap">
-            <input type="text" id="dlUrlInput" placeholder="https://www.instagram.com/reel/... or YouTube URL" />
-            <span class="platform-pill" id="detectedPlatform">Auto-Detect</span>
+            <input type="text" id="dlUrlInput" placeholder="Paste YouTube, Instagram or MP4 URL..." />
+            <span class="platform-pill" id="detectedPlatform">Auto</span>
             <button class="pill-mini" id="dlPasteBtn">Paste</button>
           </div>
-          <button class="btn-primary" id="startDownloadBtn">Download Now</button>
+          <button class="btn-primary" id="startDownloadBtn">Get Download</button>
         </div>
 
         <div class="quality-grid" id="qualityGrid">
           <div class="q-card selected" data-format="mp4-1080">
             <div class="q-title">1080p Full HD</div>
-            <div class="q-meta">MP4 Video + AAC Audio</div>
+            <div class="q-meta">MP4 Video + Audio</div>
           </div>
           <div class="q-card" data-format="mp4-720">
             <div class="q-title">720p HD</div>
-            <div class="q-meta">MP4 Balanced Size</div>
+            <div class="q-meta">MP4 Standard</div>
           </div>
           <div class="q-card" data-format="mp4-480">
-            <div class="q-title">480p Data Saver</div>
-            <div class="q-meta">MP4 Fast Mobile</div>
+            <div class="q-title">480p Fast</div>
+            <div class="q-meta">MP4 Data Saver</div>
           </div>
           <div class="q-card" data-format="mp3-320">
-            <div class="q-title">MP3 Audio 320kbps</div>
-            <div class="q-meta">High Quality Audio</div>
+            <div class="q-title">MP3 Audio</div>
+            <div class="q-meta">320kbps High Quality</div>
           </div>
         </div>
 
-        <div class="control-box" style="margin-top:12px;">
-          <label>
-            <span>Backend API Endpoint (For YouTube / Instagram Links)</span>
-            <span id="backendStatusText" style="color:var(--warning);">Not Connected</span>
-          </label>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
-            <input type="text" id="backendUrlInput" placeholder="https://your-ytdlp-api.onrender.com" style="flex:1; min-width:210px; background:var(--bg-surface); border:1px solid var(--border); color:#fff; padding:8px 11px; border-radius:8px; font-size:0.82rem;" />
-            <button class="btn-secondary" id="testBackendBtn">Test API</button>
-            <button class="btn-secondary" id="showBackendCodeBtn">View Python Server Code</button>
-          </div>
+        <!-- Clean Download Action Panel (No scary code popups!) -->
+        <div class="dl-result-box" id="dlResultBox">
+          <div style="font-size:0.86rem; font-weight:700; color:var(--success);" id="dlResultTitle">Link Ready for Download</div>
+          <p style="font-size:0.78rem; color:var(--text-secondary);" id="dlResultDesc">
+            Choose a fast download server below or open directly in Viora Player:
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" id="dlActionBtns"></div>
         </div>
+
+        <!-- Optional Self-Hosted Backend Accordion (Hidden by default) -->
+        <details class="adv-details">
+          <summary>Advanced: Connect Custom API Server (Optional)</summary>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <input type="text" id="backendUrlInput" placeholder="https://your-api-server.onrender.com" style="flex:1; min-width:200px; background:var(--bg-surface); border:1px solid var(--border); color:#fff; padding:8px 10px; border-radius:8px; font-size:0.8rem;" />
+            <button class="btn-secondary" id="saveBackendBtn">Save API</button>
+          </div>
+        </details>
       </div>
     </section>
 
   </main>
 
-  <!-- Shortcuts & Gestures Modal -->
-  <div class="modal-backdrop" id="helpModal">
+  <!-- Queue Modal -->
+  <div class="modal-backdrop" id="queueModal">
     <div class="modal-box">
-      <div class="modal-header">
-        <strong>Viora Play Studio — Controls & Gestures</strong>
-        <button class="icon-btn" id="closeHelpBtn">✕</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong>Playlist Queue</strong>
+        <div style="display:flex; gap:6px;">
+          <button class="opt-chip" id="shuffleBtn">🔀 Shuffle</button>
+          <button class="opt-chip" id="clearPlaylistBtn">Clear</button>
+          <button class="icon-btn" id="closeQueueBtn">✕</button>
+        </div>
       </div>
-      <div class="shortcut-row"><span>Play / Pause</span><kbd>Space</kbd></div>
-      <div class="shortcut-row"><span>Seek -5s / +5s</span><kbd>← / →</kbd></div>
-      <div class="shortcut-row"><span>Volume Up / Down</span><kbd>↑ / ↓</kbd></div>
-      <div class="shortcut-row"><span>Fullscreen</span><kbd>F</kbd></div>
-      <div class="shortcut-row"><span>Pinch to Zoom</span><span>Two-finger pinch & drag on video</span></div>
-      <div class="shortcut-row"><span>Swipe Controls</span><span>Left side: Brightness (30%-200%) • Right side: Volume</span></div>
+      <div id="playlistItems">
+        <p style="font-size:0.8rem; color:var(--text-muted); padding:12px 0;">No videos in queue.</p>
+      </div>
     </div>
   </div>
 
-  <!-- Python Backend Code Modal -->
-  <div class="modal-backdrop" id="codeModal">
+  <!-- Gesture Help Modal -->
+  <div class="modal-backdrop" id="helpModal">
     <div class="modal-box">
-      <div class="modal-header">
-        <strong>Python Backend (FastAPI + yt-dlp + FFmpeg)</strong>
-        <button class="icon-btn" id="closeCodeBtn">✕</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong>Player Gestures & Controls</strong>
+        <button class="icon-btn" id="closeHelpBtn">✕</button>
       </div>
-      <pre class="code-block" id="pythonCodeBlock">from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
-import yt_dlp, tempfile, os
-
-app = FastAPI()
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
-
-@app.get("/health")
-def health():
-    return {"status": "ok"}
-
-@app.get("/api/download")
-def download(url: str, format: str = "mp4-720"):
-    tmp_dir = tempfile.mkdtemp()
-    is_audio = format.startswith("mp3")
-    ydl_opts = {
-        "outtmpl": os.path.join(tmp_dir, "%(title).60s.%(ext)s"),
-        "noplaylist": True,
-        "format": "bestaudio/best" if is_audio else "bestvideo[height<=1080]+bestaudio/best[ext=mp4]/best",
-    }
-    if is_audio:
-        ydl_opts["postprocessors"] = [{"key": "FFmpegExtractAudio", "preferredcodec": "mp3", "preferredquality": "320"}]
-    try:
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(url, download=True)
-            filename = ydl.prepare_filename(info)
-            if is_audio:
-                filename = os.path.splitext(filename)[0] + ".mp3"
-        return FileResponse(filename, filename=os.path.basename(filename))
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))</pre>
-      <button class="btn-primary" id="copyPythonBtn">Copy Python Code</button>
+      <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6;">
+        • <b>Single Tap:</b> Show / Hide controls<br/>
+        • <b>Double Tap Left / Right:</b> Rewind 10s / Forward 10s<br/>
+        • <b>Swipe Left Side Up/Down:</b> Brightness (30% – 200%)<br/>
+        • <b>Swipe Right Side Up/Down:</b> Volume (0% – 100%)<br/>
+        • <b>Pinch with Two Fingers:</b> Zoom up to 3.0x & Drag<br/>
+        • <b>⋮ More Button (Inside Video):</b> Aspect Ratio, HDR, Zoom, and Malayalam Subtitles (.srt / .vtt)
+      </p>
     </div>
   </div>
 
@@ -1405,7 +1482,7 @@ def download(url: str, format: str = "mp4-720"):
       return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
     }
 
-    // ---------- Tab Navigation ----------
+    // ---------- Tabs ----------
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
@@ -1415,11 +1492,10 @@ def download(url: str, format: str = "mp4-720"):
       });
     });
 
-    // ---------- Core Player State ----------
+    // ---------- Player Elements & State ----------
     const video = $("mainVideo");
-    const videoStage = $("videoStage");
-    const transformWrap = $("videoTransformWrap");
     const stageCard = $("stageCard");
+    const transformWrap = $("videoTransformWrap");
     const playlist = [];
     let currentIndex = -1;
     let loopMode = 0; // 0: Off, 1: All, 2: One
@@ -1428,28 +1504,17 @@ def download(url: str, format: str = "mp4-720"):
     let activeTrackKey = "";
     let hideControlsTimer = null;
 
-    // Visual Enhancement State (Brightness 30-200%, HDR, Zoom 1.0-3.0x, Pan, Aspect Ratio)
+    // Visual State
     let brightnessPct = 100;
     let hdrEnabled = false;
     let zoomScale = 1.0;
     let panX = 0;
     let panY = 0;
 
-    const aspectModes = [
-      { cls: "", label: "Fit" },
-      { cls: "ar-cover", label: "Fill Crop" },
-      { cls: "ar-16-9", label: "16:9" },
-      { cls: "ar-21-9", label: "21:9 Cinema" },
-      { cls: "ar-4-3", label: "4:3" },
-      { cls: "ar-9-16", label: "9:16 Vertical" },
-      { cls: "ar-fill", label: "Stretch" }
-    ];
-    let aspectIdx = 0;
-
     function applyVideoVisuals() {
       const bVal = (brightnessPct / 100).toFixed(2);
       if (hdrEnabled) {
-        video.style.filter = `brightness(${bVal}) contrast(1.24) saturate(1.4) drop-shadow(0 0 1px rgba(255,255,255,0.1))`;
+        video.style.filter = `brightness(${bVal}) contrast(1.25) saturate(1.42)`;
       } else {
         video.style.filter = `brightness(${bVal})`;
       }
@@ -1458,13 +1523,11 @@ def download(url: str, format: str = "mp4-720"):
       $("brightnessVal").textContent = `${brightnessPct}%`;
       $("zoomSlider").value = String(Math.round(zoomScale * 100));
       $("zoomVal").textContent = `${zoomScale.toFixed(1)}x`;
-      $("zoomBtn").textContent = `🔍 Zoom: ${zoomScale.toFixed(1)}x`;
-      $("zoomBtn").classList.toggle("active", zoomScale > 1.01);
     }
 
     // ---------- YouTube Helper ----------
     function extractYouTubeId(url) {
-      const reg = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const reg = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
       const m = url.match(reg);
       return m ? m[1] : null;
     }
@@ -1475,7 +1538,7 @@ def download(url: str, format: str = "mp4-720"):
       $("ytFrame").src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
       $("ytExternalLink").href = originalUrl || `https://www.youtube.com/watch?v=${videoId}`;
       $("ytContainer").classList.add("active");
-      $("headerTrackName").textContent = `YouTube (${videoId})`;
+      $("hudVideoTitle").textContent = `YouTube (${videoId})`;
     }
 
     $("closeYtBtn").onclick = () => {
@@ -1484,19 +1547,19 @@ def download(url: str, format: str = "mp4-720"):
       if (!video.src) $("emptyOverlay").classList.remove("hidden");
     };
 
-    // ---------- Queue & Loading ----------
+    // ---------- Queue & Playback ----------
     function renderPlaylist() {
       $("playlistCount").textContent = String(playlist.length);
       const box = $("playlistItems");
       if (!playlist.length) {
-        box.innerHTML = `<p style="font-size:0.8rem; color:var(--text-muted); padding:10px 0;">No videos in queue.</p>`;
+        box.innerHTML = `<p style="font-size:0.8rem; color:var(--text-muted); padding:12px 0;">No videos in queue.</p>`;
         return;
       }
       box.innerHTML = "";
       playlist.forEach((item, idx) => {
         const div = document.createElement("div");
         div.className = "pl-item" + (idx === currentIndex ? " active" : "");
-        div.innerHTML = `<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${idx + 1}. ${item.name}</span><span style="color:var(--text-muted);">✕</span>`;
+        div.innerHTML = `<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${idx + 1}. ${item.name}</span><span style="color:var(--text-muted); padding:0 4px;">✕</span>`;
         div.onclick = (e) => {
           if (e.target.textContent === "✕") {
             playlist.splice(idx, 1);
@@ -1504,6 +1567,7 @@ def download(url: str, format: str = "mp4-720"):
             renderPlaylist();
           } else {
             playIndex(idx);
+            $("queueModal").classList.remove("open");
           }
         };
         box.appendChild(div);
@@ -1527,9 +1591,9 @@ def download(url: str, format: str = "mp4-720"):
       $("emptyOverlay").classList.add("hidden");
 
       video.src = item.url;
-      video.playbackRate = parseFloat($("speedSelect").value) || 1;
+      video.load();
       activeTrackKey = "viora_pos_" + item.name;
-      $("headerTrackName").textContent = item.name;
+      $("hudVideoTitle").textContent = item.name;
 
       video.onloadedmetadata = () => {
         const saved = parseFloat(localStorage.getItem(activeTrackKey));
@@ -1537,9 +1601,16 @@ def download(url: str, format: str = "mp4-720"):
           video.currentTime = saved;
           showToast(`Resumed at ${formatTime(saved)}`);
         }
-        video.play().catch(() => {});
+        video.play().catch(() => {
+          showToast("Tap Play button to start video");
+        });
       };
     }
+
+    video.onerror = () => {
+      if (!video.src) return;
+      showToast("Unable to play this link directly. Try another format or local file.");
+    };
 
     function addMediaItems(items, autoPlayFirst = true) {
       const startIdx = playlist.length;
@@ -1548,13 +1619,10 @@ def download(url: str, format: str = "mp4-720"):
       if (autoPlayFirst && playlist.length) playIndex(startIdx);
     }
 
-    // File Picker & Drop
+    // File Picker & Drag-Drop
     $("openFilesBtn").onclick = () => $("fileInput").click();
-    $("heroSelectBtn").onclick = (e) => {
-      e.stopPropagation();
-      $("fileInput").click();
-    };
-    $("emptyOverlay").onclick = () => $("fileInput").click();
+    $("heroSelectBtn").onclick = (e) => { e.stopPropagation(); $("fileInput").click(); };
+    $("dropRingBtn").onclick = (e) => { e.stopPropagation(); $("fileInput").click(); };
     $("fileInput").onchange = (e) => handleFiles(e.target.files);
 
     async function handleFiles(fileList) {
@@ -1576,14 +1644,14 @@ def download(url: str, format: str = "mp4-720"):
       if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
     });
 
-    // URL Paste, Sample & Load
+    // Demo Video
     const SAMPLE_MP4 = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
-    $("loadSampleBtn").onclick = () => addMediaItems([{ name: "Sample HD Clip (MP4)", url: SAMPLE_MP4 }], true);
     $("emptySampleBtn").onclick = (e) => {
       e.stopPropagation();
-      addMediaItems([{ name: "Sample HD Clip (MP4)", url: SAMPLE_MP4 }], true);
+      addMediaItems([{ name: "Demo HD Video (MP4)", url: SAMPLE_MP4 }], true);
     };
 
+    // URL Paste & Load
     $("pasteLinkBtn").onclick = async () => {
       try {
         const text = await navigator.clipboard.readText();
@@ -1593,7 +1661,7 @@ def download(url: str, format: str = "mp4-720"):
         }
       } catch {
         $("playerUrlInput").focus();
-        showToast("Long-press input box to Paste");
+        showToast("Long-press box to Paste");
       }
     };
 
@@ -1611,49 +1679,102 @@ def download(url: str, format: str = "mp4-720"):
       if (e.key === "Enter") loadTypedUrl();
     });
 
-    $("toggleQueueBtn").onclick = () => {
-      $("playlistDrawer").classList.toggle("open");
-    };
+    // ---------- Custom Malayalam & UTF-8 Subtitle Engine ----------
+    let parsedCues = [];
+    let subtitlesEnabled = false;
+    let subDelaySec = 0;
+    const subSizes = [
+      { label: "Small", size: "0.85rem" },
+      { label: "Normal", size: "1.02rem" },
+      { label: "Large", size: "1.25rem" },
+      { label: "XL", size: "1.5rem" }
+    ];
+    let subSizeIdx = 1;
 
-    $("clearPlaylistBtn").onclick = () => {
-      playlist.length = 0;
-      currentIndex = -1;
-      renderPlaylist();
-    };
+    function parseTimestamp(ts) {
+      const clean = ts.trim().replace(",", ".");
+      const parts = clean.split(":");
+      if (parts.length === 3) {
+        return parseFloat(parts[0]) * 3600 + parseFloat(parts[1]) * 60 + parseFloat(parts[2]);
+      }
+      if (parts.length === 2) {
+        return parseFloat(parts[0]) * 60 + parseFloat(parts[1]);
+      }
+      return 0;
+    }
 
-    // ---------- Subtitles ----------
-    $("loadSubBtn").onclick = () => $("subInput").click();
+    function parseSubtitleText(raw) {
+      const text = raw.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      const blocks = text.split(/\n{2,}/);
+      const cues = [];
+      for (const block of blocks) {
+        const lines = block.trim().split("\n");
+        const timeLineIdx = lines.findIndex((l) => l.includes("-->"));
+        if (timeLineIdx === -1) continue;
+        const [startStr, endStr] = lines[timeLineIdx].split("-->");
+        const start = parseTimestamp(startStr);
+        const end = parseTimestamp(endStr.split(" ")[0]);
+        const caption = lines.slice(timeLineIdx + 1).join("\n").replace(/<[^>]+>/g, "").trim();
+        if (caption) cues.push({ start, end, text: caption });
+      }
+      return cues;
+    }
+
+    async function loadSubtitleFile(file) {
+      const buf = await file.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      let decoded = "";
+      if (bytes[0] === 0xFF && bytes[1] === 0xFE) {
+        decoded = new TextDecoder("utf-16le").decode(buf);
+      } else if (bytes[0] === 0xFE && bytes[1] === 0xFF) {
+        decoded = new TextDecoder("utf-16be").decode(buf);
+      } else {
+        decoded = new TextDecoder("utf-8").decode(buf);
+      }
+      parsedCues = parseSubtitleText(decoded);
+      subtitlesEnabled = true;
+      subDelaySec = 0;
+      $("toggleSubBtn").textContent = "CC: ON";
+      $("toggleSubBtn").classList.add("active");
+      $("ccQuickBtn").classList.add("active");
+      $("subStatusLabel").textContent = `${file.name} (${parsedCues.length} lines)`;
+      showToast(`Subtitle loaded: ${file.name}`);
+    }
+
+    $("addSubBtn").onclick = () => $("subInput").click();
     $("subInput").onchange = (e) => {
       if (e.target.files[0]) loadSubtitleFile(e.target.files[0]);
     };
 
-    async function loadSubtitleFile(file) {
-      let text = await file.text();
-      if (file.name.toLowerCase().endsWith(".srt")) {
-        text = "WEBVTT\n\n" + text.replace(/\r+/g, "").replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, "$1.$2");
+    function toggleSubtitles() {
+      if (!parsedCues.length) {
+        $("subInput").click();
+        return;
       }
-      const blob = new Blob([text], { type: "text/vtt" });
-      const url = URL.createObjectURL(blob);
-      video.querySelectorAll("track").forEach((t) => t.remove());
-      const track = document.createElement("track");
-      track.kind = "subtitles";
-      track.label = file.name;
-      track.srclang = "en";
-      track.src = url;
-      track.default = true;
-      video.appendChild(track);
-      if (video.textTracks[0]) video.textTracks[0].mode = "showing";
-      $("ccBtn").classList.add("active");
-      showToast(`Subtitle loaded: ${file.name}`);
+      subtitlesEnabled = !subtitlesEnabled;
+      $("toggleSubBtn").textContent = subtitlesEnabled ? "CC: ON" : "CC: Off";
+      $("toggleSubBtn").classList.toggle("active", subtitlesEnabled);
+      $("ccQuickBtn").classList.toggle("active", subtitlesEnabled);
+      if (!subtitlesEnabled) $("subtitleOverlay").style.display = "none";
+      showToast(subtitlesEnabled ? "Subtitles ON" : "Subtitles OFF");
     }
 
-    $("ccBtn").onclick = () => {
-      if (!video.textTracks.length) return $("subInput").click();
-      const tt = video.textTracks[0];
-      const showing = tt.mode === "showing";
-      tt.mode = showing ? "hidden" : "showing";
-      $("ccBtn").classList.toggle("active", !showing);
-      showToast(!showing ? "Subtitles ON" : "Subtitles OFF");
+    $("toggleSubBtn").onclick = toggleSubtitles;
+    $("ccQuickBtn").onclick = toggleSubtitles;
+
+    $("subSizeBtn").onclick = () => {
+      subSizeIdx = (subSizeIdx + 1) % subSizes.length;
+      $("subtitleText").style.fontSize = subSizes[subSizeIdx].size;
+      $("subSizeBtn").textContent = `Size: ${subSizes[subSizeIdx].label}`;
+    };
+
+    $("subDelayMinusBtn").onclick = () => {
+      subDelaySec = +(subDelaySec - 0.5).toFixed(1);
+      showToast(`Subtitle Sync: ${subDelaySec}s`);
+    };
+    $("subDelayPlusBtn").onclick = () => {
+      subDelaySec = +(subDelaySec + 0.5).toFixed(1);
+      showToast(`Subtitle Sync: +${subDelaySec}s`);
     };
 
     // ---------- Playback Controls ----------
@@ -1665,9 +1786,11 @@ def download(url: str, format: str = "mp4-720"):
     $("playPauseBtn").onclick = togglePlay;
     video.addEventListener("play", () => {
       $("playIcon").innerHTML = `<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>`;
+      scheduleHideControls();
     });
     video.addEventListener("pause", () => {
       $("playIcon").innerHTML = `<polygon points="5 3 19 12 5 21 5 3"/>`;
+      stageCard.classList.remove("controls-hidden");
     });
 
     $("rewBtn").onclick = () => { video.currentTime = Math.max(0, video.currentTime - 10); };
@@ -1682,8 +1805,115 @@ def download(url: str, format: str = "mp4-720"):
       $("muteBtn").textContent = video.muted ? "🔇" : "🔊";
     };
 
-    $("speedSelect").onchange = (e) => {
-      video.playbackRate = parseFloat(e.target.value);
+    // Complete Fullscreen (CSS Full-Viewport + Native Fullscreen when supported, keeping custom UI active!)
+    async function toggleCompleteFullscreen() {
+      const entering = !stageCard.classList.contains("is-fullscreen");
+      stageCard.classList.toggle("is-fullscreen", entering);
+      $("fsBtn").textContent = entering ? "✕" : "⛶";
+
+      if (entering) {
+        try {
+          if (stageCard.requestFullscreen) await stageCard.requestFullscreen();
+          else if (stageCard.webkitRequestFullscreen) stageCard.webkitRequestFullscreen();
+          if (screen.orientation && screen.orientation.lock) {
+            screen.orientation.lock("landscape").catch(() => {});
+          }
+        } catch (_) {}
+      } else {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
+        } catch (_) {}
+      }
+    }
+
+    $("fsBtn").onclick = toggleCompleteFullscreen;
+    $("ytFsBtn").onclick = toggleCompleteFullscreen;
+
+    // ---------- In-Player "More" Sheet Controls ----------
+    function openMoreSheet() {
+      $("moreSheetBackdrop").classList.add("open");
+      clearTimeout(hideControlsTimer);
+    }
+    function closeMoreSheet() {
+      $("moreSheetBackdrop").classList.remove("open");
+      scheduleHideControls();
+    }
+
+    $("openMoreBtn").onclick = openMoreSheet;
+    $("moreBottomBtn").onclick = openMoreSheet;
+    $("closeMoreBtn").onclick = closeMoreSheet;
+    $("moreSheetBackdrop").onclick = (e) => {
+      if (e.target === $("moreSheetBackdrop")) closeMoreSheet();
+    };
+
+    // Aspect Ratio Chips
+    document.querySelectorAll("#arChips .opt-chip").forEach((chip) => {
+      chip.onclick = () => {
+        document.querySelectorAll("#arChips .opt-chip").forEach((c) => {
+          c.classList.remove("active");
+          if (c.dataset.ar) stageCard.classList.remove(c.dataset.ar);
+        });
+        chip.classList.add("active");
+        if (chip.dataset.ar) stageCard.classList.add(chip.dataset.ar);
+        $("arStatusLabel").textContent = chip.textContent;
+        showToast(`Aspect Ratio: ${chip.textContent}`);
+      };
+    });
+
+    // Brightness, HDR & Zoom
+    $("brightnessSlider").oninput = (e) => {
+      brightnessPct = parseInt(e.target.value, 10);
+      applyVideoVisuals();
+    };
+
+    $("hdrBtn").onclick = () => {
+      hdrEnabled = !hdrEnabled;
+      $("hdrBtn").textContent = hdrEnabled ? "✨ HDR: ON" : "✨ HDR: OFF";
+      $("hdrBtn").classList.toggle("hdr-on", hdrEnabled);
+      applyVideoVisuals();
+      showToast(hdrEnabled ? "HDR Mode ON" : "HDR Mode OFF");
+    };
+
+    $("zoomSlider").oninput = (e) => {
+      zoomScale = parseInt(e.target.value, 10) / 100;
+      if (zoomScale <= 1.01) { panX = 0; panY = 0; }
+      applyVideoVisuals();
+    };
+
+    $("resetViewBtn").onclick = () => {
+      brightnessPct = 100;
+      hdrEnabled = false;
+      zoomScale = 1.0;
+      panX = 0;
+      panY = 0;
+      $("hdrBtn").textContent = "✨ HDR: OFF";
+      $("hdrBtn").classList.remove("hdr-on");
+      document.querySelectorAll("#arChips .opt-chip").forEach((c) => {
+        c.classList.remove("active");
+        if (c.dataset.ar) stageCard.classList.remove(c.dataset.ar);
+      });
+      document.querySelector('#arChips .opt-chip[data-ar=""]').classList.add("active");
+      $("arStatusLabel").textContent = "Fit";
+      applyVideoVisuals();
+      showToast("Reset to default");
+    };
+
+    // Speed Chips
+    document.querySelectorAll("#speedChips .opt-chip").forEach((chip) => {
+      chip.onclick = () => {
+        document.querySelectorAll("#speedChips .opt-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        video.playbackRate = parseFloat(chip.dataset.spd);
+        showToast(`Speed: ${chip.textContent}`);
+      };
+    });
+
+    $("loopBtn").onclick = () => {
+      loopMode = (loopMode + 1) % 3;
+      const labels = ["Off", "All", "One"];
+      $("loopBtn").textContent = `🔁 Loop: ${labels[loopMode]}`;
+      $("loopBtn").classList.toggle("active", loopMode > 0);
     };
 
     $("pipBtn").onclick = async () => {
@@ -1695,101 +1925,26 @@ def download(url: str, format: str = "mp4-720"):
       }
     };
 
-    // ---------- Complete Fullscreen & Phone Fullscreen ----------
-    function togglePhoneFullscreen() {
-      const isPhoneFs = stageCard.classList.toggle("phone-fullscreen");
-      $("phoneFsBtn").classList.toggle("active", isPhoneFs);
-      $("phoneFsBtn").textContent = isPhoneFs ? "✕ Exit Phone FS" : "📱 Phone Fullscreen";
-      showToast(isPhoneFs ? "Phone Fullscreen ON" : "Phone Fullscreen OFF");
-    }
-
-    async function toggleNativeFullscreen() {
+    $("shotBtn").onclick = () => {
+      if (!video.videoWidth) return showToast("Play a local video first");
       try {
-        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-          if (stageCard.requestFullscreen) {
-            await stageCard.requestFullscreen();
-          } else if (stageCard.webkitRequestFullscreen) {
-            stageCard.webkitRequestFullscreen();
-          } else if (video.webkitEnterFullscreen) {
-            video.webkitEnterFullscreen();
-            return;
-          } else {
-            togglePhoneFullscreen();
-            return;
-          }
-          if (screen.orientation && screen.orientation.lock) {
-            screen.orientation.lock("landscape").catch(() => {});
-          }
-        } else {
-          if (document.exitFullscreen) await document.exitFullscreen();
-          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-        }
+        const c = document.createElement("canvas");
+        c.width = video.videoWidth;
+        c.height = video.videoHeight;
+        const ctx = c.getContext("2d");
+        ctx.filter = video.style.filter || "none";
+        ctx.drawImage(video, 0, 0, c.width, c.height);
+        const a = document.createElement("a");
+        a.download = `viora-snap-${Date.now()}.png`;
+        a.href = c.toDataURL("image/png");
+        a.click();
+        showToast("Snapshot saved!");
       } catch {
-        togglePhoneFullscreen();
+        showToast("Snapshot blocked by external stream security");
       }
-    }
-
-    $("phoneFsBtn").onclick = togglePhoneFullscreen;
-    $("ytPhoneFsBtn").onclick = togglePhoneFullscreen;
-    $("nativeFsBtn").onclick = toggleNativeFullscreen;
-    $("fsBtn").onclick = toggleNativeFullscreen;
-
-    // ---------- Aspect Ratio, Zoom, HDR & Brightness Controls ----------
-    $("aspectBtn").onclick = () => {
-      aspectModes.forEach((m) => { if (m.cls) videoStage.classList.remove(m.cls); });
-      aspectIdx = (aspectIdx + 1) % aspectModes.length;
-      const mode = aspectModes[aspectIdx];
-      if (mode.cls) videoStage.classList.add(mode.cls);
-      $("aspectBtn").textContent = `📐 Ratio: ${mode.label}`;
-      $("aspectBtn").classList.toggle("active", aspectIdx > 0);
-      showToast(`Aspect Ratio: ${mode.label}`);
     };
 
-    $("zoomBtn").onclick = () => {
-      const steps = [1.0, 1.25, 1.5, 2.0, 2.5, 3.0];
-      const next = steps.find((s) => s > zoomScale + 0.05) || 1.0;
-      zoomScale = next;
-      if (zoomScale === 1.0) { panX = 0; panY = 0; }
-      applyVideoVisuals();
-      showToast(`Zoom: ${zoomScale.toFixed(1)}x`);
-    };
-
-    $("zoomSlider").oninput = (e) => {
-      zoomScale = parseInt(e.target.value, 10) / 100;
-      if (zoomScale <= 1.01) { panX = 0; panY = 0; }
-      applyVideoVisuals();
-    };
-
-    $("hdrBtn").onclick = () => {
-      hdrEnabled = !hdrEnabled;
-      $("hdrBtn").textContent = hdrEnabled ? "✨ HDR: ON" : "✨ HDR: OFF";
-      $("hdrBtn").classList.toggle("hdr-on", hdrEnabled);
-      applyVideoVisuals();
-      showToast(hdrEnabled ? "HDR Vivid Enhancement ON" : "HDR OFF");
-    };
-
-    $("brightnessSlider").oninput = (e) => {
-      brightnessPct = parseInt(e.target.value, 10);
-      applyVideoVisuals();
-    };
-
-    $("resetViewBtn").onclick = () => {
-      brightnessPct = 100;
-      hdrEnabled = false;
-      zoomScale = 1.0;
-      panX = 0;
-      panY = 0;
-      aspectModes.forEach((m) => { if (m.cls) videoStage.classList.remove(m.cls); });
-      aspectIdx = 0;
-      $("aspectBtn").textContent = "📐 Ratio: Fit";
-      $("aspectBtn").classList.remove("active");
-      $("hdrBtn").textContent = "✨ HDR: OFF";
-      $("hdrBtn").classList.remove("hdr-on");
-      applyVideoVisuals();
-      showToast("View reset to default");
-    };
-
-    // ---------- Timeupdate, Seek & Resume ----------
+    // ---------- Timeupdate, Seekbar & Subtitle Sync ----------
     video.addEventListener("timeupdate", () => {
       const cur = video.currentTime || 0;
       const dur = video.duration || 0;
@@ -1798,6 +1953,18 @@ def download(url: str, format: str = "mp4-720"):
         $("seekFill").style.width = `${(cur / dur) * 100}%`;
         if (activeTrackKey && Math.floor(cur) % 3 === 0) {
           localStorage.setItem(activeTrackKey, String(cur));
+        }
+      }
+
+      // Render active Malayalam/English subtitle cue
+      if (subtitlesEnabled && parsedCues.length) {
+        const t = cur - subDelaySec;
+        const active = parsedCues.find((c) => t >= c.start && t <= c.end);
+        if (active) {
+          $("subtitleText").textContent = active.text;
+          $("subtitleOverlay").style.display = "block";
+        } else {
+          $("subtitleOverlay").style.display = "none";
         }
       }
     });
@@ -1840,11 +2007,12 @@ def download(url: str, format: str = "mp4-720"):
       video.currentTime = ratio * video.duration;
     });
 
-    // ---------- Touch Gestures (Double-tap, Brightness/Volume Swipe, Pinch-to-Zoom & Pan) ----------
+    // ---------- Reliable Mobile & Desktop Touch/Click Gestures ----------
     const gestureZone = $("gestureZone");
     let lastTapTime = 0;
-    let touchStartY = 0;
     let touchStartX = 0;
+    let touchStartY = 0;
+    let touchMoved = false;
     let startVal = 0;
     let swipeMode = null;
     let pinchStartDist = 0;
@@ -1852,16 +2020,20 @@ def download(url: str, format: str = "mp4-720"):
     let panStartX = 0;
     let panStartY = 0;
 
-    function revealControls() {
-      if (isLocked) return;
-      $("controlsOverlay").classList.remove("hidden-controls");
+    function scheduleHideControls() {
       clearTimeout(hideControlsTimer);
       hideControlsTimer = setTimeout(() => {
-        if (!video.paused) $("controlsOverlay").classList.add("hidden-controls");
+        if (!video.paused && !$("moreSheetBackdrop").classList.contains("open")) {
+          stageCard.classList.add("controls-hidden");
+        }
       }, 3200);
     }
 
-    videoStage.addEventListener("mousemove", revealControls);
+    function toggleControlsVisibility() {
+      if (isLocked) return;
+      const hidden = stageCard.classList.toggle("controls-hidden");
+      if (!hidden) scheduleHideControls();
+    }
 
     function showHud(text) {
       const hud = $("gestureHud");
@@ -1871,17 +2043,17 @@ def download(url: str, format: str = "mp4-720"):
       hud._t = setTimeout(() => hud.classList.remove("show"), 900);
     }
 
-    gestureZone.addEventListener("click", (e) => {
+    function handleZoneTap(clientX) {
       if (isLocked) return;
       const now = Date.now();
       const rect = gestureZone.getBoundingClientRect();
-      const xRatio = (e.clientX - rect.left) / rect.width;
+      const xRatio = (clientX - rect.left) / rect.width;
 
       if (now - lastTapTime < 280) {
-        if (xRatio < 0.38) {
+        if (xRatio < 0.36) {
           video.currentTime = Math.max(0, video.currentTime - 10);
           showHud("⏪ -10s");
-        } else if (xRatio > 0.62) {
+        } else if (xRatio > 0.64) {
           video.currentTime = Math.min(video.duration || 0, video.currentTime + 10);
           showHud("⏩ +10s");
         } else {
@@ -1890,8 +2062,14 @@ def download(url: str, format: str = "mp4-720"):
         lastTapTime = 0;
       } else {
         lastTapTime = now;
-        revealControls();
+        toggleControlsVisibility();
       }
+    }
+
+    // Desktop mouse click
+    gestureZone.addEventListener("click", (e) => {
+      if (e.pointerType === "touch") return;
+      handleZoneTap(e.clientX);
     });
 
     function getTouchDist(t1, t2) {
@@ -1900,6 +2078,7 @@ def download(url: str, format: str = "mp4-720"):
 
     gestureZone.addEventListener("touchstart", (e) => {
       if (isLocked) return;
+      touchMoved = false;
       if (e.touches.length === 2) {
         swipeMode = "pinch";
         pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
@@ -1925,6 +2104,7 @@ def download(url: str, format: str = "mp4-720"):
     gestureZone.addEventListener("touchmove", (e) => {
       if (isLocked) return;
       if (swipeMode === "pinch" && e.touches.length === 2 && pinchStartDist > 0) {
+        touchMoved = true;
         const dist = getTouchDist(e.touches[0], e.touches[1]);
         zoomScale = Math.max(1.0, Math.min(3.0, pinchStartZoom * (dist / pinchStartDist)));
         if (zoomScale <= 1.02) { panX = 0; panY = 0; }
@@ -1935,15 +2115,16 @@ def download(url: str, format: str = "mp4-720"):
       if (e.touches.length !== 1) return;
       const dx = e.touches[0].clientX - touchStartX;
       const dy = touchStartY - e.touches[0].clientY;
+      if (Math.abs(dx) > 10 || Math.abs(dy) > 10) touchMoved = true;
 
-      if (swipeMode === "pan") {
+      if (swipeMode === "pan" && touchMoved) {
         panX = panStartX + dx;
         panY = panStartY - dy;
         applyVideoVisuals();
         return;
       }
 
-      if (Math.abs(dy) < 12) return;
+      if (Math.abs(dy) < 14) return;
       if (swipeMode === "brightness") {
         brightnessPct = Math.round(Math.max(30, Math.min(200, startVal + (dy / 220) * 140)));
         applyVideoVisuals();
@@ -1955,58 +2136,27 @@ def download(url: str, format: str = "mp4-720"):
       }
     }, { passive: true });
 
-    // Lock, Snap, Loop, Shuffle
+    gestureZone.addEventListener("touchend", (e) => {
+      if (!touchMoved && e.changedTouches.length === 1) {
+        e.preventDefault();
+        handleZoneTap(e.changedTouches[0].clientX);
+      }
+    });
+
+    // Lock Screen
     $("lockBtn").onclick = () => {
       isLocked = true;
-      $("controlsOverlay").classList.add("hidden-controls");
+      stageCard.classList.add("controls-hidden");
       $("unlockBtn").classList.add("visible");
       showToast("Screen Locked");
     };
     $("unlockBtn").onclick = () => {
       isLocked = false;
       $("unlockBtn").classList.remove("visible");
-      revealControls();
+      stageCard.classList.remove("controls-hidden");
+      scheduleHideControls();
       showToast("Screen Unlocked");
     };
-
-    $("shotBtn").onclick = () => {
-      if (!video.videoWidth) return showToast("Play a local/MP4 video first");
-      const c = document.createElement("canvas");
-      c.width = video.videoWidth;
-      c.height = video.videoHeight;
-      const ctx = c.getContext("2d");
-      ctx.filter = video.style.filter || "none";
-      ctx.drawImage(video, 0, 0, c.width, c.height);
-      const a = document.createElement("a");
-      a.download = `viora-snap-${Date.now()}.png`;
-      a.href = c.toDataURL("image/png");
-      a.click();
-      showToast("Snapshot saved!");
-    };
-
-    $("loopBtn").onclick = () => {
-      loopMode = (loopMode + 1) % 3;
-      const labels = ["Off", "All", "One"];
-      $("loopBtn").textContent = `🔁 Loop: ${labels[loopMode]}`;
-      $("loopBtn").classList.toggle("active", loopMode > 0);
-    };
-
-    $("shuffleBtn").onclick = () => {
-      shuffleOn = !shuffleOn;
-      $("shuffleBtn").classList.toggle("active", shuffleOn);
-      showToast(shuffleOn ? "Shuffle ON" : "Shuffle OFF");
-    };
-
-    // Keyboard Shortcuts
-    document.addEventListener("keydown", (e) => {
-      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
-      if (e.code === "Space") { e.preventDefault(); togglePlay(); }
-      else if (e.key === "ArrowLeft") video.currentTime = Math.max(0, video.currentTime - 5);
-      else if (e.key === "ArrowRight") video.currentTime = Math.min(video.duration || 0, video.currentTime + 5);
-      else if (e.key === "ArrowUp") { e.preventDefault(); video.volume = Math.min(1, video.volume + 0.1); $("volSlider").value = String(video.volume); }
-      else if (e.key === "ArrowDown") { e.preventDefault(); video.volume = Math.max(0, video.volume - 0.1); $("volSlider").value = String(video.volume); }
-      else if (e.key.toLowerCase() === "f") toggleNativeFullscreen();
-    });
 
     // ---------- TAB 2: EDITOR ----------
     const edVideo = $("editorVideo");
@@ -2034,6 +2184,7 @@ def download(url: str, format: str = "mp4-720"):
 
     $("sendToEditorBtn").onclick = () => {
       if (!video.src) return showToast("Load a local/MP4 video in Player first");
+      closeMoreSheet();
       loadIntoEditor(video.src);
       document.querySelector('[data-tab="editorTab"]').click();
       showToast("Video opened in Editor");
@@ -2044,12 +2195,8 @@ def download(url: str, format: str = "mp4-720"):
       if (e.target.files[0]) loadIntoEditor(URL.createObjectURL(e.target.files[0]));
     };
 
-    $("trimStartRange").oninput = () => {
-      $("trimStartLabel").textContent = formatTime(parseFloat($("trimStartRange").value));
-    };
-    $("trimEndRange").oninput = () => {
-      $("trimEndLabel").textContent = formatTime(parseFloat($("trimEndRange").value));
-    };
+    $("trimStartRange").oninput = () => { $("trimStartLabel").textContent = formatTime(parseFloat($("trimStartRange").value)); };
+    $("trimEndRange").oninput = () => { $("trimEndLabel").textContent = formatTime(parseFloat($("trimEndRange").value)); };
     $("setStartBtn").onclick = () => {
       $("trimStartRange").value = String(edVideo.currentTime || 0);
       $("trimStartLabel").textContent = formatTime(edVideo.currentTime || 0);
@@ -2122,9 +2269,7 @@ def download(url: str, format: str = "mp4-720"):
       const stream = c.captureStream(30);
       try {
         const vStream = edVideo.captureStream ? edVideo.captureStream() : edVideo.mozCaptureStream?.();
-        if (vStream && vStream.getAudioTracks().length) {
-          stream.addTrack(vStream.getAudioTracks()[0]);
-        }
+        if (vStream && vStream.getAudioTracks().length) stream.addTrack(vStream.getAudioTracks()[0]);
       } catch (_) {}
 
       const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
@@ -2198,7 +2343,7 @@ def download(url: str, format: str = "mp4-720"):
       }
     };
 
-    // ---------- TAB 3: DOWNLOADER ----------
+    // ---------- TAB 3: CLEAN BUG-FREE DOWNLOADER ----------
     let selectedFormat = "mp4-1080";
     document.querySelectorAll(".q-card").forEach((card) => {
       card.onclick = () => {
@@ -2209,14 +2354,19 @@ def download(url: str, format: str = "mp4-720"):
     });
 
     $("backendUrlInput").value = localStorage.getItem("viora_backend_url") || "";
+    $("saveBackendBtn").onclick = () => {
+      const val = $("backendUrlInput").value.trim().replace(/\/$/, "");
+      localStorage.setItem("viora_backend_url", val);
+      showToast(val ? "Custom API URL saved" : "Custom API URL cleared");
+    };
 
     $("dlUrlInput").oninput = () => {
       const u = $("dlUrlInput").value.toLowerCase();
-      let p = "Direct / Web";
+      let p = "Web";
       if (u.includes("youtube.com") || u.includes("youtu.be")) p = "YouTube";
       else if (u.includes("instagram.com")) p = "Instagram";
       else if (u.includes("facebook.com") || u.includes("fb.watch")) p = "Facebook";
-      else if (u.includes("twitter.com") || u.includes("x.com")) p = "X / Twitter";
+      else if (u.includes("twitter.com") || u.includes("x.com")) p = "X";
       else if (u.includes("tiktok.com")) p = "TikTok";
       $("detectedPlatform").textContent = p;
     };
@@ -2224,57 +2374,101 @@ def download(url: str, format: str = "mp4-720"):
     $("dlPasteBtn").onclick = async () => {
       try {
         const text = await navigator.clipboard.readText();
-        $("dlUrlInput").value = text;
+        $("dlUrlInput").value = text.trim();
         $("dlUrlInput").dispatchEvent(new Event("input"));
       } catch {
-        showToast("Long-press input box to Paste");
-      }
-    };
-
-    $("testBackendBtn").onclick = async () => {
-      const base = $("backendUrlInput").value.trim().replace(/\/$/, "");
-      if (!base) return showToast("Enter your Backend URL first");
-      localStorage.setItem("viora_backend_url", base);
-      try {
-        const res = await fetch(`${base}/health`);
-        if (res.ok) {
-          $("backendStatusText").textContent = "Connected ✓";
-          $("backendStatusText").style.color = "var(--success)";
-          showToast("Backend API connected!");
-        } else throw new Error();
-      } catch {
-        $("backendStatusText").textContent = "Unreachable";
-        $("backendStatusText").style.color = "var(--danger)";
-        showToast("Could not reach Backend API");
+        showToast("Long-press box to Paste");
       }
     };
 
     $("startDownloadBtn").onclick = () => {
-      const url = $("dlUrlInput").value.trim();
-      if (!url) return showToast("Paste a media URL first");
-      if (/\.(mp4|webm|mp3|m4a|mov)(\?|$)/i.test(url)) {
+      const rawUrl = $("dlUrlInput").value.trim();
+      if (!rawUrl) return showToast("Paste a video link first");
+
+      // Direct media file link
+      if (/\.(mp4|webm|mp3|m4a|mov)(\?|$)/i.test(rawUrl)) {
         const a = document.createElement("a");
-        a.href = url;
+        a.href = rawUrl;
         a.download = "";
         a.target = "_blank";
         a.click();
-        return showToast("Downloading direct media file...");
+        showToast("Starting direct download...");
+        return;
       }
-      const base = $("backendUrlInput").value.trim().replace(/\/$/, "");
-      if (!base) return showToast("Connect your Python Backend URL below for YouTube/Instagram links");
-      localStorage.setItem("viora_backend_url", base);
-      window.open(`${base}/api/download?url=${encodeURIComponent(url)}&format=${encodeURIComponent(selectedFormat)}`, "_blank");
+
+      const customApi = $("backendUrlInput").value.trim().replace(/\/$/, "");
+      const box = $("dlResultBox");
+      const btns = $("dlActionBtns");
+      btns.innerHTML = "";
+      box.classList.add("show");
+
+      const isAudio = selectedFormat.startsWith("mp3");
+      const fmtLabel = isAudio ? "MP3 Audio" : selectedFormat.toUpperCase();
+
+      if (customApi) {
+        $("dlResultTitle").textContent = `Custom API Ready (${fmtLabel})`;
+        $("dlResultDesc").textContent = "Tap below to download via your connected server:";
+        const apiBtn = document.createElement("a");
+        apiBtn.className = "btn-primary";
+        apiBtn.style.textDecoration = "none";
+        apiBtn.href = `${customApi}/api/download?url=${encodeURIComponent(rawUrl)}&format=${encodeURIComponent(selectedFormat)}`;
+        apiBtn.target = "_blank";
+        apiBtn.textContent = `⬇ Download ${fmtLabel}`;
+        btns.appendChild(apiBtn);
+      } else {
+        $("dlResultTitle").textContent = `Ready to Download (${fmtLabel})`;
+        $("dlResultDesc").textContent = "Tap a fast download mirror below (or play directly inside Viora Player):";
+
+        // Fast zero-setup web downloader handoffs
+        const cobaltBtn = document.createElement("a");
+        cobaltBtn.className = "btn-primary";
+        cobaltBtn.style.textDecoration = "none";
+        cobaltBtn.href = `https://cobalt.tools/#url=${encodeURIComponent(rawUrl)}`;
+        cobaltBtn.target = "_blank";
+        cobaltBtn.rel = "noopener";
+        cobaltBtn.textContent = `⬇ Fast Download (${fmtLabel})`;
+        btns.appendChild(cobaltBtn);
+
+        const ytId = extractYouTubeId(rawUrl);
+        if (ytId) {
+          const mirror2 = document.createElement("a");
+          mirror2.className = "btn-secondary";
+          mirror2.style.textDecoration = "none";
+          mirror2.href = `https://www.ssyoutube.com/watch?v=${ytId}`;
+          mirror2.target = "_blank";
+          mirror2.rel = "noopener";
+          mirror2.textContent = "⬇ Mirror 2 (MP4/MP3)";
+          btns.appendChild(mirror2);
+        }
+      }
+
+      // Also offer playing right in Viora Player
+      const playHereBtn = document.createElement("button");
+      playHereBtn.className = "btn-secondary";
+      playHereBtn.textContent = "▶ Play in Viora Player";
+      playHereBtn.onclick = () => {
+        document.querySelector('[data-tab="playerTab"]').click();
+        addMediaItems([{ name: "Stream Media", url: rawUrl }], true);
+      };
+      btns.appendChild(playHereBtn);
     };
 
     // Modals
+    $("openQueueBtn").onclick = () => $("queueModal").classList.add("open");
+    $("closeQueueBtn").onclick = () => $("queueModal").classList.remove("open");
+    $("shuffleBtn").onclick = () => {
+      shuffleOn = !shuffleOn;
+      $("shuffleBtn").classList.toggle("active", shuffleOn);
+      showToast(shuffleOn ? "Shuffle ON" : "Shuffle OFF");
+    };
+    $("clearPlaylistBtn").onclick = () => {
+      playlist.length = 0;
+      currentIndex = -1;
+      renderPlaylist();
+    };
+
     $("openHelpBtn").onclick = () => $("helpModal").classList.add("open");
     $("closeHelpBtn").onclick = () => $("helpModal").classList.remove("open");
-    $("showBackendCodeBtn").onclick = () => $("codeModal").classList.add("open");
-    $("closeCodeBtn").onclick = () => $("codeModal").classList.remove("open");
-    $("copyPythonBtn").onclick = () => {
-      navigator.clipboard.writeText($("pythonCodeBlock").textContent);
-      showToast("Python code copied!");
-    };
   </script>
 </body>
 </html>
